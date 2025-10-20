@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Java Exception Handling | Dev Blog</title>
+
+  <!-- Meta For No Index -->
+  <meta name="robots" content="noindex, Nofollow, Noimageindex">
+  <meta name="description"
+    content="Hướng dẫn toàn diện về Java Exception Handling - từ cơ bản đến nâng cao. Tìm hiểu cách xử lý lỗi, tạo custom exceptions và best practices.">
+  <meta name="keywords" content="Java Exception, Exception Handling, Java Programming, Error Handling, Try Catch">
+
+  <!-- mobile responsive meta -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon" />
+  <link rel="icon" href="images/favicon.png" type="image/x-icon" />
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap&subset=vietnamese"
+    rel="stylesheet">
+
+  <style>
+    /* ===== VARIABLES ===== */
+    :root {
+      --primary: #dc2626;
+      --primary-dark: #b91c1c;
+      --accent: #f59e0b;
+      --dark: #1e293b;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --border: #e2e8f0;
+      --radius: 8px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    /* ===== GLOBAL STYLES ===== */
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      line-height: 1.8;
+      color: var(--dark);
+      background: var(--light);
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ===== NAVBAR ===== */
+    .main-nav {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+      transition: var(--transition);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+    }
+
+    .main-nav.scrolled {
+      box-shadow: var(--shadow);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .navbar-brand {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .navbar-nav {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 1.5rem;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link {
+      font-weight: 500;
+      color: var(--dark);
+      padding: 0.5rem 1rem;
+      transition: var(--transition);
+      position: relative;
+      text-decoration: none;
+      display: block;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--primary);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: var(--transition);
+      transform: translateX(-50%);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 80%;
+    }
+
+    .main-nav-social {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .main-nav-social li {
+      margin: 0;
+    }
+
+    .main-nav-social a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: var(--light);
+      border-radius: 50%;
+      color: var(--dark);
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .main-nav-social a:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .navbar-toggler {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 4px;
+      padding: 5px;
+    }
+
+    .icon-bar {
+      width: 25px;
+      height: 3px;
+      background-color: #333;
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* ===== BLOG CONTENT ===== */
+    .blog-single {
+      padding: 120px 0 80px;
+      background: linear-gradient(135deg, #fef2f2 0%, #f8fafc 100%);
+    }
+
+    .single-blog {
+      background: white;
+      border-radius: 16px;
+      padding: 3rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .single-blog .title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 1rem;
+      line-height: 1.3;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .single-blog .meta {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .single-blog .meta li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    .single-blog .meta a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .single-blog img {
+      width: 100%;
+      border-radius: var(--radius);
+      margin: 2rem 0;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .single-blog img:hover {
+      transform: scale(1.02);
+    }
+
+    .single-blog h2,
+    .single-blog h3 {
+      color: var(--dark);
+      margin: 2.5rem 0 1.5rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .single-blog h2 {
+      font-size: 2rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 1rem;
+    }
+
+    .single-blog h3 {
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+
+    .single-blog p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+      color: var(--dark);
+    }
+
+    .single-blog strong {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .single-blog ul,
+    .single-blog ol {
+      margin: 1.5rem 0;
+      padding-left: 2rem;
+    }
+
+    .single-blog li {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 0.5rem;
+      color: var(--dark);
+    }
+
+    .single-blog li strong {
+      color: var(--primary-dark);
+    }
+
+    /* ===== CODE BLOCKS ===== */
+    .single-blog pre {
+      background: #1e293b;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin: 2rem 0;
+      overflow-x: auto;
+      border-left: 4px solid var(--accent);
+    }
+
+    .single-blog code {
+      font-family: 'Courier New', monospace;
+      font-size: 0.95rem;
+      color: #e2e8f0;
+    }
+
+    .single-blog pre code {
+      background: none;
+      padding: 0;
+    }
+
+    .single-blog p code {
+      background: #fef2f2;
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+      color: var(--primary-dark);
+      font-size: 0.9rem;
+    }
+
+    /* ===== BLOCKQUOTE ===== */
+    .single-blog blockquote {
+      background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin: 2.5rem 0;
+      position: relative;
+    }
+
+    .single-blog blockquote::before {
+      content: '"';
+      font-size: 4rem;
+      color: var(--primary);
+      opacity: 0.2;
+      position: absolute;
+      top: -1rem;
+      left: 1rem;
+      font-family: serif;
+    }
+
+    .single-blog blockquote p {
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--dark);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* ===== FEATURE CARDS ===== */
+    .feature-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin: 2rem 0;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .feature-card h4 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    /* ===== DIAGRAM CONTAINER ===== */
+    .diagram-container {
+      background: white;
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin: 2rem 0;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .diagram {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .caption {
+      font-style: italic;
+      color: var(--gray);
+      font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    /* ===== INSTAGRAM SECTION ===== */
+    .instagram {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 4rem 0;
+      text-align: center;
+      color: white;
+    }
+
+    .instagram a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      display: inline-block;
+    }
+
+    .instagram-item {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .instagram-item-thum {
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .instagram-item-thum:hover {
+      transform: scale(1.05);
+    }
+
+    .instagram-item-thum img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .instagram-item-thum:hover img {
+      transform: scale(1.1);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--dark);
+      color: white;
+      padding: 4rem 0 2rem;
+    }
+
+    .footer-logo {
+      margin-bottom: 2rem;
+    }
+
+    .footer-logo img {
+      height: 40px;
+    }
+
+    .footer-nav .navbar-nav {
+      flex-direction: row;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-nav .nav-link {
+      color: white;
+      padding: 0.5rem 1rem;
+    }
+
+    .footer-nav .nav-link:hover {
+      color: var(--accent);
+    }
+
+    .sociale-icon ul {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      list-style: none;
+      padding: 0;
+    }
+
+    .sociale-icon a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: #374151;
+      border-radius: 50%;
+      color: white;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .sociale-icon a:hover {
+      background: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    .copy-right {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid #374151;
+      color: #94a3b8;
+    }
+
+    .copy-right a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (max-width: 768px) {
+      .navbar-toggler {
+        display: flex;
+      }
+
+      .nav-list {
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        display: none;
+        padding: 20px;
+        gap: 10px;
+      }
+
+      .nav-list.active {
+        display: flex;
+      }
+
+      .navbar-nav {
+        flex-direction: column;
+        width: 100%;
+        gap: 5px;
+      }
+
+      .nav-item {
+        width: 100%;
+      }
+
+      .nav-link {
+        padding: 12px 15px;
+        border-radius: 6px;
+        text-align: center;
+      }
+
+      .main-nav-social {
+        justify-content: center;
+        padding-top: 15px;
+        border-top: 1px solid #eee;
+        margin-top: 15px;
+      }
+
+      .navbar-toggler.active .icon-bar:nth-child(1) {
+        transform: rotate(45deg) translate(6px, 6px);
+      }
+
+      .navbar-toggler.active .icon-bar:nth-child(2) {
+        opacity: 0;
+      }
+
+      .navbar-toggler.active .icon-bar:nth-child(3) {
+        transform: rotate(-45deg) translate(6px, -6px);
+      }
+
+      .single-blog {
+        padding: 2rem;
+        margin: 0 1rem;
+      }
+
+      .single-blog .title {
+        font-size: 2rem;
+      }
+
+      .single-blog .meta {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .blog-single {
+        padding: 100px 0 60px;
+      }
+
+      .footer-nav .navbar-nav {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .instagram-item {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .single-blog {
+        padding: 1.5rem;
+      }
+
+      .single-blog .title {
+        font-size: 1.75rem;
+      }
+
+      .single-blog h2 {
+        font-size: 1.5rem;
+      }
+
+      .single-blog h3 {
+        font-size: 1.25rem;
+      }
+
+      .single-blog pre {
+        padding: 1rem;
+        font-size: 0.85rem;
+      }
+    }
+
+    /* ===== UTILITY CLASSES ===== */
+    .text-center {
+      text-align: center;
+    }
+
+    .mb-3 {
+      margin-bottom: 1rem;
+    }
+
+    .mb-4 {
+      margin-bottom: 1.5rem;
+    }
+
+    .mt-4 {
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-light {
+      background: white;
+      color: #667eea;
+    }
+
+    .btn-light:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ===== NEW STYLES FOR ADDED CONTENT ===== */
+    .table-of-contents {
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin: 2rem 0;
+      border-left: 4px solid var(--accent);
+    }
+
+    .table-of-contents h3 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+
+    .table-of-contents ul {
+      columns: 2;
+      gap: 2rem;
+    }
+
+    .table-of-contents li {
+      margin-bottom: 0.75rem;
+      break-inside: avoid;
+    }
+
+    .table-of-contents a {
+      color: var(--dark);
+      text-decoration: none;
+      transition: var(--transition);
+      display: block;
+      padding: 0.5rem;
+      border-radius: 4px;
+    }
+
+    .table-of-contents a:hover {
+      background: white;
+      color: var(--primary);
+      transform: translateX(5px);
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2rem 0;
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .comparison-table th {
+      background: var(--primary);
+      color: white;
+      font-weight: 600;
+    }
+
+    .comparison-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .comparison-table tr:hover {
+      background: #f8fafc;
+    }
+
+    .practice-exercise {
+      background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 100%);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin: 2rem 0;
+      border-left: 4px solid #3b82f6;
+    }
+
+    .practice-exercise h4 {
+      color: #1e40af;
+      margin-top: 0;
+    }
+
+    .quiz-container {
+      background: white;
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin: 2rem 0;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-question {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quiz-question:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .quiz-options {
+      margin: 1rem 0;
+    }
+
+    .quiz-options label {
+      display: block;
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      padding: 0.5rem;
+      border-radius: 4px;
+      transition: var(--transition);
+    }
+
+    .quiz-options label:hover {
+      background: #f8fafc;
+    }
+
+    .quiz-answer {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    .show-answer {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: var(--transition);
+    }
+
+    .show-answer:hover {
+      background: var(--primary-dark);
+    }
+
+    .resources-list {
+      background: white;
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin: 2rem 0;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .resources-list h4 {
+      color: var(--primary);
+      margin-top: 0;
+    }
+
+    .resources-list ul {
+      columns: 2;
+      gap: 2rem;
+    }
+
+    .code-comparison {
+      display: flex;
+      gap: 1rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+
+    .code-example {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .code-example h5 {
+      background: var(--primary);
+      color: white;
+      padding: 0.75rem 1rem;
+      margin: 0;
+      border-radius: var(--radius) var(--radius) 0 0;
+      font-size: 1rem;
+    }
+
+    .code-example pre {
+      margin: 0;
+      border-radius: 0 0 var(--radius) var(--radius);
+    }
+
+    @media (max-width: 768px) {
+
+      .table-of-contents ul,
+      .resources-list ul {
+        columns: 1;
+      }
+
+      .code-comparison {
+        flex-direction: column;
+      }
+
+      .comparison-table {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar Start -->
+  <nav class="main-nav navbar">
+    <div class="container">
+      <!-- Logo -->
+      <a class="navbar-brand" href="index.html">
+          Portfolio
+      </a>
+      <!-- Toggle Button -->
+      <button class="navbar-toggler" type="button" id="navbarToggle">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <div class="nav-list" id="mainNav">
+        <!-- Navigation Links -->
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Trang chủ</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">Giới thiệu</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="articles.html">Bài Viết</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Liên hệ</a>
+          </li>
+        </ul>
+        <!-- Social Links -->
+        <ul class="main-nav-social">
+          <li>
+            <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.coursera.org/" target="_blank" aria-label="Coursera">
+              <i class="fas fa-graduation-cap"></i>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram">
+              <i class="fab fa-instagram"></i>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/" target="_blank" aria-label="LinkedIn">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/" target="_blank" aria-label="YouTube">
+              <i class="fab fa-youtube"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- Navbar End -->
+
+  <!-- Blog Content -->
+  <section class="blog-single">
+    <div class="container">
+      <div class="single-blog">
+        <h1 class="title">Java Exception Handling - Hướng Dẫn Toàn Diện</h1>
+        <ul class="meta">
+          <li>
+            <i class="fas fa-user"></i>
+            Tác giả: Thanh Hieu
+          </li>
+          <li>
+            <i class="fas fa-calendar"></i>
+            Ngày đăng: 19 tháng 10, 2024
+          </li>
+          <li>
+            <i class="fas fa-clock"></i>
+            Thời gian đọc: 12 phút
+          </li>
+        </ul>
+
+        <!-- Table of Contents -->
+        <div class="table-of-contents">
+          <h3>📑 Mục Lục</h3>
+          <ul>
+            <li><a href="#introduction">Giới thiệu về Exception Handling</a></li>
+            <li><a href="#exception-types">Phân loại Exception</a></li>
+            <li><a href="#try-catch-finally">Try-Catch-Finally</a></li>
+            <li><a href="#custom-exceptions">Custom Exceptions</a></li>
+            <li><a href="#multi-catch">Multi-Catch & Nested Try</a></li>
+            <li><a href="#throw-throws">Throw vs Throws</a></li>
+            <li><a href="#try-with-resources">Try-with-Resources</a></li>
+            <li><a href="#exception-propagation">Exception Propagation</a></li>
+            <li><a href="#best-practices">Best Practices</a></li>
+            <li><a href="#common-exceptions">Common Exceptions & Solutions</a></li>
+            <li><a href="#advanced-topics">Chủ đề nâng cao</a></li>
+            <li><a href="#exercises">Bài tập thực hành</a></li>
+            <li><a href="#resources">Tài nguyên học tập</a></li>
+            <li><a href="#conclusion">Tổng kết</a></li>
+          </ul>
+        </div>
+
+        <!-- Introduction -->
+        <h2 id="introduction">1. Giới thiệu về Exception Handling</h2>
+        <div class="feature-card">
+          <h3>📖 Tại sao cần Exception Handling?</h3>
+          <p>
+            Trong quá trình lập trình Java, lỗi (error) và ngoại lệ (exception) là điều không thể tránh khỏi.
+            <strong>Java Exception Handling</strong> giúp bạn kiểm soát luồng chương trình khi có sự cố xảy ra —
+            thay vì để ứng dụng bị dừng đột ngột.
+            <br><br>
+            Việc hiểu rõ cơ chế xử lý ngoại lệ, cách tạo custom exceptions và áp dụng best practices sẽ giúp code của
+            bạn
+            trở nên <strong>ổn định, dễ bảo trì và thân thiện với người dùng hơn</strong>.
+          </p>
+        </div>
+
+        <h3>Lợi ích của Exception Handling</h3>
+        <ul>
+          <li><strong>Tách biệt code xử lý lỗi</strong> khỏi code logic chính</li>
+          <li><strong>Ngăn chặn crash</strong> ứng dụng không mong muốn</li>
+          <li><strong>Cung cấp thông tin lỗi</strong> hữu ích cho debug</li>
+          <li><strong>Bảo vệ tài nguyên</strong> khỏi bị leak</li>
+          <li><strong>Tăng tính ổn định</strong> và độ tin cậy của ứng dụng</li>
+        </ul>
+
+        <!-- Exception Types -->
+        <h2 id="exception-types">2. Phân loại Exception trong Java</h2>
+        <p>
+          Java chia exceptions thành 3 loại chính dựa trên phân cấp kế thừa:
+        </p>
+
+        <div class="diagram-container">
+          <h4>Cấu trúc phân cấp Exception trong Java</h4>
+          <div class="diagram">
+            <svg width="100%" height="300" viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+              <!-- Exception Hierarchy -->
+              <rect x="350" y="20" width="100" height="40" fill="#dc2626" stroke="#b91c1c" stroke-width="2" />
+              <text x="400" y="45" text-anchor="middle" fill="white" font-weight="bold">Throwable</text>
+
+              <rect x="200" y="80" width="100" height="40" fill="#ef4444" stroke="#dc2626" stroke-width="1" />
+              <text x="250" y="105" text-anchor="middle" fill="white">Error</text>
+
+              <rect x="500" y="80" width="100" height="40" fill="#22c55e" stroke="#16a34a" stroke-width="1" />
+              <text x="550" y="105" text-anchor="middle" fill="white">Exception</text>
+
+              <rect x="100" y="140" width="100" height="40" fill="#f87171" stroke="#ef4444" stroke-width="1" />
+              <text x="150" y="165" text-anchor="middle" fill="white">VirtualMachineError</text>
+
+              <rect x="300" y="140" width="100" height="40" fill="#4ade80" stroke="#22c55e" stroke-width="1" />
+              <text x="350" y="165" text-anchor="middle" fill="white">IOException</text>
+
+              <rect x="500" y="140" width="100" height="40" fill="#4ade80" stroke="#22c55e" stroke-width="1" />
+              <text x="550" y="165" text-anchor="middle" fill="white">SQLException</text>
+
+              <rect x="700" y="140" width="100" height="40" fill="#86efac" stroke="#4ade80" stroke-width="1" />
+              <text x="750" y="165" text-anchor="middle" fill="white">RuntimeException</text>
+
+              <rect x="600" y="200" width="100" height="40" fill="#bbf7d0" stroke="#86efac" stroke-width="1" />
+              <text x="650" y="225" text-anchor="middle" fill="white">NullPointerException</text>
+
+              <rect x="800" y="200" width="100" height="40" fill="#bbf7d0" stroke="#86efac" stroke-width="1" />
+              <text x="850" y="225" text-anchor="middle" fill="white">ArithmeticException</text>
+
+              <!-- Lines -->
+              <path d="M400 60 L250 80" stroke="#333" stroke-width="2" fill="none" />
+              <path d="M400 60 L550 80" stroke="#333" stroke-width="2" fill="none" />
+              <path d="M250 120 L150 140" stroke="#333" stroke-width="2" fill="none" />
+              <path d="M550 120 L350 140" stroke="#333" stroke-width="2" fill="none" />
+              <path d="M550 120 L550 140" stroke="#333" stroke-width="2" fill="none" />
+              <path d="M550 120 L750 140" stroke="#333" stroke-width="2" fill="none" />
+              <path d="M750 180 L650 200" stroke="#333" stroke-width="2" fill="none" />
+              <path d="M750 180 L850 200" stroke="#333" stroke-width="2" fill="none" />
+            </svg>
+          </div>
+          <p class="caption">Phân cấp Exception trong Java - Màu đỏ: Error, Xanh lá: Checked Exception, Xanh nhạt:
+            Unchecked Exception</p>
+        </div>
+
+        <h3>So sánh Checked vs Unchecked Exceptions</h3>
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Tiêu chí</th>
+              <th>Checked Exceptions</th>
+              <th>Unchecked Exceptions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Thời điểm kiểm tra</strong></td>
+              <td>Compile-time</td>
+              <td>Runtime</td>
+            </tr>
+            <tr>
+              <td><strong>Bắt buộc xử lý</strong></td>
+              <td>Có (phải catch hoặc declare)</td>
+              <td>Không (tùy chọn)</td>
+            </tr>
+            <tr>
+              <td><strong>Kế thừa từ</strong></td>
+              <td>Exception (không phải RuntimeException)</td>
+              <td>RuntimeException</td>
+            </tr>
+            <tr>
+              <td><strong>Ví dụ</strong></td>
+              <td>IOException, SQLException</td>
+              <td>NullPointerException, ArrayIndexOutOfBoundsException</td>
+            </tr>
+            <tr>
+              <td><strong>Mục đích</strong></td>
+              <td>Lỗi có thể phục hồi</td>
+              <td>Lỗi lập trình</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <blockquote>
+          <p>"Hiểu rõ phân cấp của Exception là bước đầu để kiểm soát lỗi một cách thông minh."</p>
+        </blockquote>
+
+        <!-- Try-Catch-Finally -->
+        <h2 id="try-catch-finally">3. Cấu trúc try–catch–finally</h2>
+        <p>
+          Java cung cấp khối <code>try–catch</code> để bắt và xử lý ngoại lệ.
+          Ngoài ra, khối <code>finally</code> luôn được thực thi — kể cả khi có lỗi hay không —
+          giúp bạn giải phóng tài nguyên như kết nối file, database, hoặc stream.
+        </p>
+
+        <div class="code-comparison">
+          <div class="code-example">
+            <h5>Cơ bản</h5>
+            <pre><code>try {
+    // Code có thể gây exception
+    int result = 10 / 0;
+} catch (ArithmeticException e) {
+    // Xử lý exception
+    System.out.println("Lỗi: " + e.getMessage());
+}</code></pre>
+          </div>
+          <div class="code-example">
+            <h5>Với Finally</h5>
+            <pre><code>try {
+    // Code có thể gây exception
+    int result = 10 / 0;
+} catch (ArithmeticException e) {
+    System.out.println("Lỗi: " + e.getMessage());
+} finally {
+    // Luôn được thực thi
+    System.out.println("Khối finally");
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <h4>💡 Lời Khuyên Thực Tế</h4>
+          <p>
+            Hãy luôn dùng <code>finally</code> (hoặc <code>try-with-resources</code>) để đảm bảo tài nguyên được đóng
+            đúng cách.
+          </p>
+        </div>
+
+        <!-- Custom Exception -->
+        <h2 id="custom-exceptions">4. Tạo Custom Exception</h2>
+        <p>
+          Đôi khi, bạn cần định nghĩa lỗi riêng phù hợp với logic nghiệp vụ của mình.
+          Khi đó, có thể tạo <strong>Custom Exception</strong> bằng cách kế thừa lớp <code>Exception</code> hoặc
+          <code>RuntimeException</code>.
+        </p>
+
+        <div class="code-comparison">
+          <div class="code-example">
+            <h5>Checked Custom Exception</h5>
+            <pre><code>class InvalidAgeException extends Exception {
+    public InvalidAgeException(String message) {
+        super(message);
+    }
+    
+    public InvalidAgeException(String message, Throwable cause) {
+        super(message, cause);
+    }
+}</code></pre>
+          </div>
+          <div class="code-example">
+            <h5>Unchecked Custom Exception</h5>
+            <pre><code>class BusinessRuleException extends RuntimeException {
+    private String errorCode;
+    
+    public BusinessRuleException(String message, String errorCode) {
+        super(message);
+        this.errorCode = errorCode;
+    }
+    
+    public String getErrorCode() {
+        return errorCode;
+    }
+}</code></pre>
+          </div>
+        </div>
+
+        <h3>Khi nào nên tạo Custom Exception?</h3>
+        <ul>
+          <li>Khi bạn cần <strong>nhóm nhiều lỗi liên quan</strong> thành một loại</li>
+          <li>Khi cần <strong>thêm thông tin bổ sung</strong> (error code, timestamp)</li>
+          <li>Khi muốn <strong>ẩn chi tiết triển khai</strong> từ người dùng API</li>
+          <li>Khi cần <strong>phân loại lỗi nghiệp vụ</strong> cụ thể</li>
+        </ul>
+
+        <!-- Multi-Catch -->
+        <h2 id="multi-catch">5. Multi-Catch & Nested Try</h2>
+        <p>
+          Khi có nhiều loại lỗi có thể xảy ra, bạn có thể dùng <strong>multi-catch</strong> hoặc <strong>nested
+            try</strong> để xử lý chi tiết từng trường hợp.
+        </p>
+
+        <div class="code-comparison">
+          <div class="code-example">
+            <h5>Multi-Catch (Java 7+)</h5>
+            <pre><code>try {
+    // Code có thể gây nhiều exceptions
+    String text = null;
+    System.out.println(text.length());
+    int result = 10 / 0;
+} catch (ArithmeticException | NullPointerException e) {
+    System.out.println("Lỗi: " + e.getClass().getSimpleName());
+}</code></pre>
+          </div>
+          <div class="code-example">
+            <h5>Nested Try-Catch</h5>
+            <pre><code>try {
+    // Outer try
+    try {
+        // Inner try - xử lý chi tiết
+        int[] arr = new int[5];
+        arr[10] = 100; // ArrayIndexOutOfBounds
+    } catch (ArrayIndexOutOfBoundsException e) {
+        System.out.println("Lỗi index: " + e.getMessage());
+    }
+} catch (Exception e) {
+    System.out.println("Lỗi tổng quát: " + e.getMessage());
+}</code></pre>
+          </div>
+        </div>
+
+        <!-- Throw vs Throws -->
+        <h2 id="throw-throws">6. Throw vs Throws</h2>
+
+        <div class="code-comparison">
+          <div class="code-example">
+            <h5>Throw - Ném exception</h5>
+            <pre><code>public void validateAge(int age) {
+    if (age < 0) {
+        throw new IllegalArgumentException(
+            "Tuổi không thể âm: " + age
+        );
+    }
+    if (age < 18) {
+        throw new ArithmeticException(
+            "Chưa đủ tuổi: " + age
+        );
+    }
+}</code></pre>
+          </div>
+          <div class="code-example">
+            <h5>Throws - Khai báo exception</h5>
+            <pre><code>public void readFile(String filename) 
+    throws FileNotFoundException, IOException {
+    
+    BufferedReader reader = new BufferedReader(
+        new FileReader(filename)
+    );
+    // Đọc file...
+    reader.close();
+}</code></pre>
+          </div>
+        </div>
+
+        <h3>Quy tắc sử dụng Throw và Throws</h3>
+        <ul>
+          <li><strong>Throw</strong>: Dùng trong thân phương thức để ném exception cụ thể</li>
+          <li><strong>Throws</strong>: Dùng trong khai báo phương thức để chỉ ra các exceptions có thể được ném</li>
+          <li>Một phương thức có thể có cả <strong>throw</strong> và <strong>throws</strong></li>
+          <li>Với unchecked exceptions, <strong>throws</strong> là tùy chọn</li>
+        </ul>
+
+        <blockquote>
+          <p>"Sử dụng throw và throws hợp lý giúp bạn quản lý lỗi có kiểm soát và rõ ràng."</p>
+        </blockquote>
+
+        <!-- Try-with-resources -->
+        <h2 id="try-with-resources">7. Try-with-resources (Java 7+)</h2>
+        <p>
+          <code>try-with-resources</code> tự động đóng các tài nguyên implement <code>AutoCloseable</code>,
+          giúp code gọn hơn và tránh rò rỉ bộ nhớ.
+        </p>
+
+        <div class="code-comparison">
+          <div class="code-example">
+            <h5>Try-with-resources</h5>
+            <pre><code>try (BufferedReader reader = new BufferedReader(
+        new FileReader("data.txt"))) {
+    
+    String line;
+    while ((line = reader.readLine()) != null) {
+        System.out.println(line);
+    }
+} catch (IOException e) {
+    System.out.println("Lỗi đọc file: " + e.getMessage());
+}</code></pre>
+          </div>
+          <div class="code-example">
+            <h5>Nhiều resources</h5>
+            <pre><code>try (FileInputStream input = new FileInputStream("in.txt");
+     FileOutputStream output = new FileOutputStream("out.txt")) {
+    
+    byte[] buffer = new byte[1024];
+    int bytesRead;
+    while ((bytesRead = input.read(buffer)) != -1) {
+        output.write(buffer, 0, bytesRead);
+    }
+}</code></pre>
+          </div>
+        </div>
+
+        <!-- Exception Propagation -->
+        <h2 id="exception-propagation">8. Exception Propagation</h2>
+        <p>
+          Khi một exception không được bắt trong phương thức, nó sẽ được <strong>propagate</strong> (lan truyền)
+          lên phương thức gọi nó, và tiếp tục cho đến khi được bắt hoặc chương trình kết thúc.
+        </p>
+
+        <pre><code>public class PropagationExample {
+    void methodA() {
+        methodB();  // Exception từ methodB được propagate lên đây
+    }
+    
+    void methodB() {
+        methodC();  // Exception từ methodC được propagate lên đây
+    }
+    
+    void methodC() {
+        throw new RuntimeException("Lỗi từ methodC");
+    }
+    
+    public static void main(String[] args) {
+        try {
+            new PropagationExample().methodA();
+        } catch (RuntimeException e) {
+            System.out.println("Bắt được exception: " + e.getMessage());
+        }
+    }
+}</code></pre>
+
+        <h3>Call Stack Trace</h3>
+        <p>
+          Khi exception xảy ra, JVM tạo một <strong>stack trace</strong> cho thấy đường đi của exception
+          qua các phương thức. Đây là công cụ debug cực kỳ hữu ích.
+        </p>
+
+        <!-- Best Practices -->
+        <h2 id="best-practices">9. Best Practices khi xử lý Exception</h2>
+
+        <div class="feature-card">
+          <h4>🚫 Chỉ bắt những exception mà bạn có thể xử lý hợp lý</h4>
+          <p>Không nên bắt tất cả exceptions mà không có xử lý phù hợp.</p>
+          <pre><code>// KHÔNG NÊN
+try {
+    // code
+} catch (Exception e) {
+    // Bắt mọi exception mà không xử lý
+}
+
+// NÊN
+try {
+    // code
+} catch (FileNotFoundException e) {
+    // Xử lý cụ thể: tạo file mới
+    createNewFile();
+} catch (IOException e) {
+    // Xử lý cụ thể: log và thông báo
+    logger.error("Lỗi IO", e);
+    showErrorToUser("Không thể đọc file");
+}</code></pre>
+        </div>
+
+        <div class="feature-card">
+          <h4>📝 Luôn ghi log chi tiết</h4>
+          <p>Sử dụng logging framework để ghi lại thông tin lỗi đầy đủ.</p>
+          <pre><code>try {
+    // business logic
+} catch (BusinessException e) {
+    logger.error("Lỗi nghiệp vụ - Mã lỗi: {}, Ngữ cảnh: {}", 
+        e.getErrorCode(), context, e);
+    throw new UserFriendlyException("Có lỗi xảy ra, vui lòng thử lại");
+}</code></pre>
+        </div>
+
+        <div class="feature-card">
+          <h4>🧹 Dọn dẹp tài nguyên với try-with-resources</h4>
+          <p>Luôn sử dụng finally hoặc try-with-resources để đảm bảo tài nguyên được giải phóng.</p>
+        </div>
+
+        <div class="feature-card">
+          <h4>🎯 Cung cấp thông tin lỗi hữu ích</h4>
+          <p>Exception messages nên rõ ràng, giải thích được nguyên nhân và gợi ý giải pháp.</p>
+          <pre><code>// Thông tin kém
+throw new Exception("Lỗi");
+
+// Thông tin tốt
+throw new IllegalArgumentException(
+    "Giá trị không hợp lệ: " + value + 
+    ". Phải nằm trong khoảng " + min + "-" + max
+);</code></pre>
+        </div>
+
+        <!-- Common Exceptions -->
+        <!-- Common Exceptions -->
+        <h2 id="common-exceptions">10. Common Exceptions & Solutions</h2>
+
+        <table class="comparison-table" style="color: black;">
+          <thead style="color: black;">
+            <tr>
+              <th style="color: black;">Exception</th>
+              <th style="color: black;">Nguyên nhân</th>
+              <th style="color: black;">Giải pháp</th>
+            </tr>
+          </thead>
+          <tbody style="color: black;">
+            <tr>
+              <td style="color: black;"><code style="color: black;">NullPointerException</code></td>
+              <td style="color: black;">Truy cập phương thức/trường của object null</td>
+              <td style="color: black;">Kiểm tra null trước khi sử dụng, sử dụng Optional</td>
+            </tr>
+            <tr>
+              <td style="color: black;"><code style="color: black;">ArrayIndexOutOfBoundsException</code></td>
+              <td style="color: black;">Truy cập index ngoài phạm vi mảng</td>
+              <td style="color: black;">Kiểm tra index trước khi truy cập, sử dụng for-each loop</td>
+            </tr>
+            <tr>
+              <td style="color: black;"><code style="color: black;">ClassCastException</code></td>
+              <td style="color: black;">Ép kiểu không hợp lệ</td>
+              <td style="color: black;">Kiểm tra kiểu với instanceof trước khi cast</td>
+            </tr>
+            <tr>
+              <td style="color: black;"><code style="color: black;">IllegalArgumentException</code></td>
+              <td style="color: black;">Tham số phương thức không hợp lệ</td>
+              <td style="color: black;">Validate input parameters đầu phương thức</td>
+            </tr>
+            <tr>
+              <td style="color: black;"><code style="color: black;">IOException</code></td>
+              <td style="color: black;">Lỗi input/output operations</td>
+              <td style="color: black;">Xử lý đóng tài nguyên, check file existence</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Advanced Topics -->
+        <h2 id="advanced-topics">11. Chủ đề nâng cao</h2>
+
+        <h3>Exception Translation</h3>
+        <p>
+          Chuyển đổi low-level exceptions thành high-level exceptions phù hợp với abstraction level.
+        </p>
+        <pre><code>public class UserService {
+    public User findUserById(String id) throws UserNotFoundException {
+        try {
+            return userRepository.findById(id);
+        } catch (SQLException e) {
+            // Chuyển SQLException thành UserNotFoundException
+            throw new UserNotFoundException("Không tìm thấy user: " + id, e);
+        }
+    }
+}</code></pre>
+
+        <h3>Exception Chaining</h3>
+        <p>
+          Giữ nguyên nguyên nhân gốc (cause) khi throw exception mới.
+        </p>
+        <pre><code>try {
+    // code có thể gây IOException
+} catch (IOException e) {
+    throw new BusinessException("Lỗi xử lý dữ liệu", e);
+}</code></pre>
+
+        <h3>Custom Exception với Additional Data</h3>
+        <pre><code>public class ValidationException extends RuntimeException {
+    private String fieldName;
+    private Object invalidValue;
+    private String validationRule;
+    
+    public ValidationException(String fieldName, Object invalidValue, 
+                              String validationRule, String message) {
+        super(message);
+        this.fieldName = fieldName;
+        this.invalidValue = invalidValue;
+        this.validationRule = validationRule;
+    }
+    
+    // Getters
+    public String getFieldName() { return fieldName; }
+    public Object getInvalidValue() { return invalidValue; }
+    public String getValidationRule() { return validationRule; }
+}</code></pre>
+
+        <!-- Exercises -->
+
+        <!-- Resources -->
+        <h2 id="resources">12. Tài nguyên học tập</h2>
+
+        <div class="resources-list">
+          <h4>📚 Sách hay về Java Exception Handling</h4>
+          <ul>
+            <li><strong>"Effective Java"</strong> - Joshua Bloch (Item 69-73)</li>
+            <li><strong>"Java: The Complete Reference"</strong> - Herbert Schildt</li>
+            <li><strong>"Clean Code"</strong> - Robert C. Martin (Chapter 7)</li>
+          </ul>
+
+          <h4>🎓 Khóa học trực tuyến</h4>
+          <ul>
+            <li>Java Programming Masterclass (Udemy)</li>
+            <li>Advanced Java Programming (Coursera)</li>
+            <li>Java Exception Handling (Pluralsight)</li>
+          </ul>
+
+          <h4>🔧 Công cụ hữu ích</h4>
+          <ul>
+            <li>IntelliJ IDEA - Debugger với stack trace visualization</li>
+            <li>VisualVM - Memory và performance analysis</li>
+            <li>Logback/SLF4J - Logging framework</li>
+          </ul>
+        </div>
+
+        <!-- Conclusion -->
+        <h2 id="conclusion">13. Tổng kết</h2>
+        <p>
+          Exception Handling là kỹ năng quan trọng giúp bạn viết ứng dụng Java an toàn và đáng tin cậy hơn.
+          Biết cách sử dụng <code>try-catch</code>, <code>throw</code>, <code>throws</code> và custom exception đúng lúc
+          sẽ giúp bạn kiểm soát luồng lỗi linh hoạt.
+          <br><br>
+          👉 Hãy luyện tập bằng cách cố tình tạo lỗi trong chương trình nhỏ, sau đó xử lý chúng theo nhiều cách khác
+          nhau —
+          bạn sẽ nhanh chóng hiểu sâu hơn về cơ chế Exception trong Java.
+        </p>
+
+        <h3>Key Takeaways</h3>
+        <ul>
+          <li>Hiểu rõ phân cấp Exception và sự khác biệt giữa Checked/Unchecked exceptions</li>
+          <li>Sử dụng try-catch-finally và try-with-resources hợp lý</li>
+          <li>Tạo custom exceptions cho các tình huống nghiệp vụ cụ thể</li>
+          <li>Áp dụng exception translation và chaining để cải thiện abstraction</li>
+          <li>Luôn log exceptions đầy đủ và cung cấp thông tin lỗi hữu ích</li>
+          <li>Tuân thủ best practices để code trở nên robust và maintainable</li>
+        </ul>
+
+        <blockquote>
+          <p>"Xử lý ngoại lệ tốt không chỉ làm chương trình chạy ổn định — mà còn giúp người dùng tin tưởng sản phẩm của
+            bạn."</p>
+        </blockquote>
+
+        <!-- Call to Action -->
+        <div class="feature-card text-center"
+          style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+          <h4>🎯 Sẵn Sàng Cho Bước Tiếp Theo?</h4>
+          <p class="mb-3">
+            Khám phá thêm các bài viết về Java nâng cao và các chủ đề lập trình khác
+            trong chuyên mục bài viết của tôi.
+          </p>
+          <a href="articles.html" class="btn btn-light">
+            Xem Tất Cả Bài Viết
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <section class="footer">
+    <div class="container">
+
+      <div class="sociale-icon">
+        <ul>
+          <li>
+            <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.coursera.org/" target="_blank" aria-label="Coursera">
+              <i class="fas fa-graduation-cap"></i>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram">
+              <i class="fab fa-instagram"></i>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/" target="_blank" aria-label="LinkedIn">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/" target="_blank" aria-label="YouTube">
+              <i class="fab fa-youtube"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="copy-right">
+        <p>© Copyright <span id="copyrightYear"></span> - DevBlog. All Rights Reserved.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scripts -->
+  <script>
+    // Set current year in footer
+    document.getElementById('copyrightYear').textContent = new Date().getFullYear();
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', function () {
+      if (window.scrollY > 100) {
+        document.querySelector('.main-nav').classList.add('scrolled');
+      } else {
+        document.querySelector('.main-nav').classList.remove('scrolled');
+      }
+    });
+
+    // Toggle navbar on mobile
+    document.getElementById('navbarToggle').addEventListener('click', function () {
+      const navList = document.getElementById('mainNav');
+      const toggleButton = this;
+
+      navList.classList.toggle('active');
+      toggleButton.classList.toggle('active');
+    });
+
+    // Close menu when clicking outside on mobile
+    document.addEventListener('click', function (event) {
+      const navList = document.getElementById('mainNav');
+      const toggleButton = document.getElementById('navbarToggle');
+      const isClickInsideNav = navList.contains(event.target);
+      const isClickOnToggle = toggleButton.contains(event.target);
+
+      if (window.innerWidth <= 768 && !isClickInsideNav && !isClickOnToggle) {
+        navList.classList.remove('active');
+        toggleButton.classList.remove('active');
+      }
+    });
+
+    // Close menu when window is resized to desktop size
+    window.addEventListener('resize', function () {
+      const navList = document.getElementById('mainNav');
+      const toggleButton = document.getElementById('navbarToggle');
+
+      if (window.innerWidth > 768) {
+        navList.classList.remove('active');
+        toggleButton.classList.remove('active');
+      }
+    });
+
+    // Toggle quiz answers
+    function toggleAnswer(answerId) {
+      const answer = document.getElementById(answerId);
+      if (answer.style.display === 'block') {
+        answer.style.display = 'none';
+      } else {
+        answer.style.display = 'block';
+      }
+    }
+
+    // Smooth scrolling for table of contents
+    document.querySelectorAll('.table-of-contents a').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+
+        if (targetElement) {
+          targetElement.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

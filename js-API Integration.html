@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <title>JavaScript API Integration | Dev Blog</title>
+
+  <!-- Meta For No Index -->
+  <meta name="robots" content="noindex, Nofollow, Noimageindex">
+
+  <!-- Mobile responsive meta -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon" />
+  <link rel="icon" href="images/favicon.png" type="image/x-icon" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
+
+  <style>
+    /* Reset và base styles */
+    :root {
+      --primary-color: #0b3d91;
+      --secondary-color: #0077b5;
+      --accent-color: #005b8c;
+      --light-bg: #f8f9fa;
+      --dark-text: #222;
+      --light-text: #666;
+      --border-radius: 12px;
+      --box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      --gradient-primary: linear-gradient(135deg, #0b3d91 0%, #0077b5 100%);
+      --gradient-secondary: linear-gradient(135deg, #0077b5 0%, #005b8c 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      line-height: 1.8;
+      letter-spacing: 0.25px;
+      color: var(--dark-text);
+      font-weight: 400;
+      background-color: #f9f9f9;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-weight: 700;
+      color: var(--primary-color);
+      letter-spacing: 0.5px;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      margin-bottom: 1.5rem;
+    }
+
+    a {
+      color: var(--secondary-color);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    a:hover {
+      color: var(--accent-color);
+      text-decoration: underline;
+    }
+
+    strong, b {
+      font-weight: 600;
+      color: #111;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    .container-fluid {
+      width: 100%;
+      padding: 0 15px;
+    }
+
+    /* Progress Bar */
+    .progress-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: transparent;
+      z-index: 1001;
+    }
+
+    .progress-bar {
+      height: 4px;
+      background: var(--gradient-primary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 50px;
+      height: 50px;
+      background: var(--gradient-primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Navbar */
+    .main-nav {
+      background-color: #fff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .main-nav.scrolled {
+      padding: 0.5rem 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .navbar-brand {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary-color);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .navbar-nav {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 15px;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link {
+      font-weight: 500;
+      color: #333;
+      padding: 8px 15px;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: block;
+    }
+
+    .nav-link:hover {
+      color: var(--secondary-color);
+      background-color: #f8f9fa;
+      transform: translateY(-1px);
+    }
+
+    .nav-link.active {
+      color: var(--secondary-color);
+      background-color: #e3f2fd;
+    }
+
+    .main-nav-social {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .main-nav-social li {
+      margin: 0;
+    }
+
+    .main-nav-social a {
+      color: #555;
+      font-size: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      background-color: #f8f9fa;
+    }
+
+    .main-nav-social a:hover {
+      color: #fff;
+      background-color: var(--secondary-color);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 119, 181, 0.3);
+    }
+
+    /* Toggle button for mobile */
+    .navbar-toggler {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 4px;
+      padding: 5px;
+    }
+
+    .icon-bar {
+      width: 25px;
+      height: 3px;
+      background-color: #333;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    /* Blog Single */
+    .blog-single {
+      padding: 4rem 0;
+    }
+
+    .single-blog {
+      background: #fff;
+      padding: 3rem;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      position: relative;
+    }
+
+    .single-blog .title {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .single-blog .meta {
+      display: flex;
+      list-style: none;
+      margin-bottom: 2rem;
+      color: var(--light-text);
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .single-blog .meta li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--light-bg);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+    }
+
+    .single-blog .meta i {
+      color: var(--secondary-color);
+    }
+
+    .single-blog img {
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      margin: 2rem 0;
+      transition: transform 0.3s ease;
+    }
+
+    .single-blog img:hover {
+      transform: translateY(-5px);
+    }
+
+    .single-blog h3 {
+      font-size: 24px;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--primary-color);
+      padding-bottom: 8px;
+      position: relative;
+      padding-left: 3rem;
+    }
+
+    .single-blog h3:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.5rem;
+      width: 2.5rem;
+      height: 2.5rem;
+      background: var(--gradient-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    h3:nth-child(1):before { content: "\f1c0"; }
+    h3:nth-child(2):before { content: "\f1da"; }
+    h3:nth-child(3):before { content: "\f0e8"; }
+    h3:nth-child(4):before { content: "\f085"; }
+    h3:nth-child(5):before { content: "\f135"; }
+    h3:nth-child(6):before { content: "\f108"; }
+    h3:nth-child(7):before { content: "\f1fe"; }
+    h3:nth-child(8):before { content: "\f058"; }
+
+    .single-blog p, .single-blog li {
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .single-blog ul {
+      margin-left: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .single-blog li {
+      margin-bottom: 0.75rem;
+      position: relative;
+    }
+
+    .single-blog li:before {
+      content: "";
+      position: absolute;
+      left: -1.2rem;
+      top: 0.8rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--secondary-color);
+    }
+
+    .single-blog pre {
+      background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+      border-radius: var(--border-radius);
+      padding: 1.5rem;
+      overflow-x: auto;
+      margin: 1.5rem 0;
+      box-shadow: var(--box-shadow);
+      border-left: 4px solid var(--secondary-color);
+      position: relative;
+    }
+
+    .single-blog pre:before {
+      content: "JavaScript";
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--secondary-color);
+      color: white;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.8rem;
+      border-bottom-left-radius: var(--border-radius);
+      border-top-right-radius: var(--border-radius);
+    }
+
+    .single-blog pre code {
+      font-size: 16px;
+      font-family: 'Courier New', monospace;
+      color: #e2e8f0;
+    }
+
+    blockquote {
+      position: relative;
+      margin: 2rem 0;
+      padding: 2rem 2rem 2rem 3.5rem;
+      background: linear-gradient(135deg, #f3f6fa 0%, #e8eff8 100%);
+      border-left: 4px solid var(--secondary-color);
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+    }
+
+    blockquote:before {
+      content: "\f10d";
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      position: absolute;
+      left: 1rem;
+      top: 1.5rem;
+      font-size: 1.5rem;
+      color: var(--secondary-color);
+    }
+
+    blockquote p {
+      font-style: italic;
+      color: #333;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    /* Diagram container styling */
+    .diagram-container {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      border-radius: var(--border-radius);
+      padding: 2.5rem;
+      margin: 2.5rem 0;
+      text-align: center;
+      box-shadow: var(--box-shadow);
+    }
+
+    .diagram-container h3, .diagram-container h4 {
+      color: var(--primary-color);
+      margin-bottom: 1.5rem;
+    }
+
+    .diagram {
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+      display: block;
+    }
+
+    .caption {
+      font-style: italic;
+      color: #555;
+      font-size: 0.9rem;
+      text-align: center;
+      margin-top: 1rem;
+      background: rgba(0, 0, 0, 0.05);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      display: inline-block;
+    }
+
+    /* Code block styling */
+    .code-block {
+      background: linear-gradient(135deg, #2d2d2d 0%, #3d3d3d 100%);
+      color: #f8f8f2;
+      border-radius: var(--border-radius);
+      padding: 1.5rem;
+      overflow-x: auto;
+      margin: 1.5rem 0;
+      font-family: 'Courier New', monospace;
+      font-size: 16px;
+      line-height: 1.5;
+      box-shadow: var(--box-shadow);
+      border-left: 4px solid var(--secondary-color);
+      position: relative;
+    }
+
+    .code-block:before {
+      content: "JavaScript";
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--secondary-color);
+      color: white;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.8rem;
+      border-bottom-left-radius: var(--border-radius);
+      border-top-right-radius: var(--border-radius);
+    }
+
+    /* Table of Contents */
+    .toc {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      border-radius: var(--border-radius);
+      padding: 2rem;
+      margin: 2.5rem 0;
+      box-shadow: var(--box-shadow);
+      border-left: 4px solid var(--primary-color);
+    }
+
+    .toc h4 {
+      margin-top: 0;
+      color: var(--primary-color);
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .toc h4:before {
+      content: "\f0c9";
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+    }
+
+    .toc ul {
+      padding-left: 1.5rem;
+      margin: 0;
+    }
+
+    .toc li {
+      margin-bottom: 0.75rem;
+      position: relative;
+    }
+
+    .toc li:before {
+      content: "";
+      position: absolute;
+      left: -1.2rem;
+      top: 0.8rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--secondary-color);
+    }
+
+    .toc a {
+      color: var(--secondary-color);
+      transition: all 0.3s ease;
+      display: block;
+      padding: 0.25rem 0;
+    }
+
+    .toc a:hover {
+      color: var(--accent-color);
+      padding-left: 0.5rem;
+      text-decoration: none;
+    }
+
+    /* Concept Box */
+    .concept-box {
+      background: linear-gradient(135deg, #f5f7ff 0%, #e1e9ff 100%);
+      border-left: 4px solid var(--primary-color);
+      padding: 2rem;
+      border-radius: var(--border-radius);
+      margin: 2rem 0;
+      box-shadow: var(--box-shadow);
+    }
+
+    .concept-box h4 {
+      margin-top: 0;
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Footer */
+    .footer {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0b3d91 100%);
+      color: #fff;
+      padding: 3rem 0 1rem;
+      text-align: center;
+      margin-top: 4rem;
+    }
+
+    .footer-logo img {
+      height: 40px;
+      margin-bottom: 20px;
+    }
+
+    .footer-nav ul {
+      display: flex;
+      list-style: none;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .footer-nav li {
+      margin: 0 15px;
+    }
+
+    .footer-nav a {
+      color: #fff;
+    }
+
+    .footer-nav a:hover {
+      color: #a8d8ff;
+    }
+
+    .sociale-icon ul {
+      display: flex;
+      list-style: none;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .sociale-icon li {
+      margin: 0 10px;
+    }
+
+    .sociale-icon a {
+      color: white;
+      font-size: 1.2rem;
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .sociale-icon a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-3px);
+      text-decoration: none;
+    }
+
+    .copy-right {
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 1.5rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .copy-right a {
+      color: #fff;
+    }
+
+    /* Animation for page load */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .single-blog > * {
+      animation: fadeInUp 0.5s ease forwards;
+      opacity: 0;
+    }
+
+    .single-blog > *:nth-child(1) { animation-delay: 0.1s; }
+    .single-blog > *:nth-child(2) { animation-delay: 0.2s; }
+    .single-blog > *:nth-child(3) { animation-delay: 0.3s; }
+    .single-blog > *:nth-child(4) { animation-delay: 0.4s; }
+    .single-blog > *:nth-child(5) { animation-delay: 0.5s; }
+    .single-blog > *:nth-child(6) { animation-delay: 0.6s; }
+    .single-blog > *:nth-child(7) { animation-delay: 0.7s; }
+    .single-blog > *:nth-child(8) { animation-delay: 0.8s; }
+    .single-blog > *:nth-child(9) { animation-delay: 0.9s; }
+    .single-blog > *:nth-child(10) { animation-delay: 1.0s; }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .single-blog {
+        padding: 2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar-toggler {
+        display: flex;
+      }
+      
+      .nav-list {
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #fff;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        display: none;
+        padding: 20px;
+        gap: 10px;
+      }
+      
+      .nav-list.active {
+        display: flex;
+      }
+      
+      .navbar-nav {
+        flex-direction: column;
+        width: 100%;
+        gap: 5px;
+      }
+      
+      .nav-item {
+        width: 100%;
+      }
+      
+      .nav-link {
+        padding: 12px 15px;
+        border-radius: 6px;
+        text-align: center;
+      }
+      
+      .main-nav-social {
+        justify-content: center;
+        padding-top: 15px;
+        border-top: 1px solid #eee;
+        margin-top: 15px;
+      }
+      
+      /* Toggle button animation */
+      .navbar-toggler.active .icon-bar:nth-child(1) {
+        transform: rotate(45deg) translate(6px, 6px);
+      }
+      
+      .navbar-toggler.active .icon-bar:nth-child(2) {
+        opacity: 0;
+      }
+      
+      .navbar-toggler.active .icon-bar:nth-child(3) {
+        transform: rotate(-45deg) translate(6px, -6px);
+      }
+
+      .single-blog .title {
+        font-size: 32px;
+      }
+
+      .single-blog h3 {
+        padding-left: 2.5rem;
+      }
+
+      .single-blog h3:before {
+        width: 2rem;
+        height: 2rem;
+        font-size: 0.8rem;
+      }
+
+      .back-to-top {
+        bottom: 1rem;
+        right: 1rem;
+        width: 45px;
+        height: 45px;
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .single-blog {
+        padding: 1.5rem;
+      }
+      
+      .single-blog .title {
+        font-size: 26px;
+      }
+      
+      .single-blog .meta {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      
+      .single-blog .meta li {
+        width: fit-content;
+      }
+    }
+
+    /* Desktop enhancements */
+    @media (min-width: 769px) {
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background-color: var(--secondary-color);
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+      }
+      
+      .nav-link:hover::after {
+        width: 80%;
+      }
+      
+      .nav-link.active::after {
+        width: 80%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Progress Bar -->
+<div class="progress-container">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<!-- Back to Top Button -->
+<div class="back-to-top" id="backToTop">
+  <i class="fas fa-arrow-up"></i>
+</div>
+
+<!-- Navbar Start -->
+<nav class="main-nav navbar" id="mainNav">
+  <div class="container">
+    <!-- Logo -->
+    <a class="navbar-brand" href="index.html">
+      <h1 class="sitename">Portfolio</h1>
+    </a>
+    <!-- Toggle Button -->
+    <button class="navbar-toggler" type="button" id="navbarToggle">
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+    </button>
+    <div class="nav-list" id="navList">
+      <!-- Navigation Links -->
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Trang chủ</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Giới thiệu</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Bài viết</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Liên hệ</a>
+        </li>
+      </ul>
+      <!-- Social Links -->
+      <ul class="main-nav-social">
+        <li>
+          <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook"></i></a>
+        </li>
+        <li>
+          <a href="https://www.coursera.org/" target="_blank"><i class="fas fa-graduation-cap"></i></a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/" target="_blank"><i class="fab fa-linkedin"></i></a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a>
+        </li>                
+      </ul>
+    </div>
+  </div>
+</nav>
+<!-- Navbar End -->
+
+<section class="blog-single">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-10 mx-auto">
+        <article class="single-blog">
+          <p class="title">JavaScript API Integration - Hướng dẫn toàn diện</p>
+          <ul class="meta">
+            <li><i class="far fa-user"></i> By <a href="about.html">Thanh Hieu</a></li>
+            <li>
+              <i class="far fa-clock"></i>
+              October 19, 2025
+            </li>
+            <li>
+              <i class="far fa-folder"></i>
+              JavaScript, Web Development
+            </li>
+          </ul>
+
+          <div class="toc">
+            <h4>Nội dung bài viết</h4>
+            <ul>
+              <li><a href="#intro">Giới thiệu</a></li>
+              <li><a href="#rest-api">REST API là gì?</a></li>
+              <li><a href="#fetch-api">Làm quen với Fetch API</a></li>
+              <li><a href="#json">Xử lý JSON trong JavaScript</a></li>
+              <li><a href="#async">Async / Await – Code gọn gàng hơn</a></li>
+              <li><a href="#post">Gửi dữ liệu (POST Request)</a></li>
+              <li><a href="#error">Xử lý lỗi và Loading UI</a></li>
+              <li><a href="#ui">Kết hợp API với giao diện</a></li>
+              <li><a href="#conclusion">Tổng kết</a></li>
+            </ul>
+          </div>
+
+          <div class="diagram-container">
+            <h3>JavaScript API Integration</h3>
+            <div class="diagram">
+              <svg width="100%" height="300" viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+                <!-- Client -->
+                <rect x="50" y="50" width="200" height="200" fill="#e1f5fe" stroke="#01579b" stroke-width="2"/>
+                <text x="150" y="40" text-anchor="middle" font-weight="bold" fill="#01579b">Client</text>
+                <rect x="70" y="70" width="160" height="40" fill="#4fc3f7" stroke="#0277bd" stroke-width="1"/>
+                <text x="150" y="95" text-anchor="middle" fill="#000">Browser</text>
+                <rect x="70" y="120" width="160" height="40" fill="#4fc3f7" stroke="#0277bd" stroke-width="1"/>
+                <text x="150" y="145" text-anchor="middle" fill="#000">JavaScript</text>
+                <rect x="70" y="170" width="160" height="40" fill="#4fc3f7" stroke="#0277bd" stroke-width="1"/>
+                <text x="150" y="195" text-anchor="middle" fill="#000">Fetch API</text>
+                
+                <!-- Server -->
+                <rect x="300" y="50" width="200" height="200" fill="#f3e5f5" stroke="#4a148c" stroke-width="2"/>
+                <text x="400" y="40" text-anchor="middle" font-weight="bold" fill="#4a148c">Server</text>
+                <rect x="320" y="70" width="160" height="40" fill="#ba68c8" stroke="#7b1fa2" stroke-width="1"/>
+                <text x="400" y="95" text-anchor="middle" fill="#000">REST API</text>
+                <rect x="320" y="120" width="160" height="40" fill="#ba68c8" stroke="#7b1fa2" stroke-width="1"/>
+                <text x="400" y="145" text-anchor="middle" fill="#000">Database</text>
+                <rect x="320" y="170" width="160" height="40" fill="#ba68c8" stroke="#7b1fa2" stroke-width="1"/>
+                <text x="400" y="195" text-anchor="middle" fill="#000">JSON Data</text>
+                
+                <!-- Data Flow -->
+                <path d="M250 150 L275 150 L275 100 L300 100" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+                <text x="275" y="140" text-anchor="middle" fill="#333">Request</text>
+                
+                <path d="M500 100 L525 100 L525 150 L550 150" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+                <text x="525" y="140" text-anchor="middle" fill="#333">Response</text>
+                
+                <defs>
+                  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                    <polygon points="0 0, 10 3.5, 0 7" fill="#333"/>
+                  </marker>
+                </defs>
+              </svg>
+            </div>
+            <p class="caption">Mô hình tích hợp API trong JavaScript: Client ↔ Server</p>
+          </div>
+
+          <h3 id="intro">Giới thiệu</h3>
+          <p>
+            Trong thế giới web hiện đại, hầu hết các ứng dụng đều cần trao đổi dữ liệu với máy chủ hoặc dịch vụ khác thông qua API.  
+            <strong>JavaScript API Integration</strong> chính là kỹ năng giúp bạn "nối cầu" giữa giao diện người dùng và dữ liệu thật.  
+            <br><br>
+            Bằng cách sử dụng <strong>Fetch API</strong>, <strong>RESTful APIs</strong> và thao tác với <strong>JSON data</strong>, bạn có thể xây dựng ứng dụng động – 
+            hiển thị dữ liệu thời gian thực, tạo tương tác mượt mà và cá nhân hóa trải nghiệm người dùng.
+          </p>
+
+          <div class="concept-box">
+            <h4>📌 Tại sao cần tích hợp API?</h4>
+            <ul>
+              <li>Hiển thị dữ liệu động từ server</li>
+              <li>Tương tác với các dịch vụ bên thứ ba</li>
+              <li>Tạo ứng dụng real-time</li>
+              <li>Xây dựng ứng dụng web hiện đại</li>
+            </ul>
+          </div>
+
+          <h3 id="rest-api">REST API là gì?</h3>
+          <p>
+            REST (Representational State Transfer) là tiêu chuẩn phổ biến nhất để thiết kế API.  
+            Nó hoạt động dựa trên các phương thức HTTP quen thuộc:
+          </p>
+          <ul>
+            <li><strong>GET</strong> – Lấy dữ liệu (ví dụ: danh sách sản phẩm, bài viết,...)</li>
+            <li><strong>POST</strong> – Gửi dữ liệu (ví dụ: tạo tài khoản, thêm bình luận,...)</li>
+            <li><strong>PUT / PATCH</strong> – Cập nhật dữ liệu hiện có</li>
+            <li><strong>DELETE</strong> – Xóa dữ liệu</li>
+          </ul>
+
+          <div class="diagram-container">
+            <h4>REST API Flow</h4>
+            <div class="diagram">
+              <svg width="100%" height="400" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                <!-- Client -->
+                <rect x="50" y="50" width="150" height="300" fill="#e1f5fe" stroke="#01579b" stroke-width="2"/>
+                <text x="125" y="40" text-anchor="middle" font-weight="bold" fill="#01579b">Client</text>
+                
+                <!-- HTTP Methods -->
+                <rect x="250" y="50" width="300" height="300" fill="#f3e5f5" stroke="#4a148c" stroke-width="2"/>
+                <text x="400" y="40" text-anchor="middle" font-weight="bold" fill="#4a148c">HTTP Methods</text>
+                
+                <rect x="270" y="80" width="260" height="40" fill="#ba68c8" stroke="#7b1fa2" stroke-width="1"/>
+                <text x="400" y="105" text-anchor="middle" fill="#000">GET - Read Data</text>
+                
+                <rect x="270" y="140" width="260" height="40" fill="#ba68c8" stroke="#7b1fa2" stroke-width="1"/>
+                <text x="400" y="165" text-anchor="middle" fill="#000">POST - Create Data</text>
+                
+                <rect x="270" y="200" width="260" height="40" fill="#ba68c8" stroke="#7b1fa2" stroke-width="1"/>
+                <text x="400" y="225" text-anchor="middle" fill="#000">PUT/PATCH - Update Data</text>
+                
+                <rect x="270" y="260" width="260" height="40" fill="#ba68c8" stroke="#7b1fa2" stroke-width="1"/>
+                <text x="400" y="285" text-anchor="middle" fill="#000">DELETE - Delete Data</text>
+                
+                <!-- Server -->
+                <rect x="600" y="50" width="150" height="300" fill="#e8f5e8" stroke="#1b5e20" stroke-width="2"/>
+                <text x="675" y="40" text-anchor="middle" font-weight="bold" fill="#1b5e20">Server</text>
+                
+                <!-- Arrows -->
+                <path d="M200 150 L225 150 L225 100 L250 100" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+                <path d="M550 100 L575 100 L575 150 L600 150" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+                
+                <defs>
+                  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                    <polygon points="0 0, 10 3.5, 0 7" fill="#333"/>
+                  </marker>
+                </defs>
+              </svg>
+            </div>
+            <p class="caption">Mô hình Client – Server trong kiến trúc REST API</p>
+          </div>
+
+          <p>
+            Hình trên minh họa mô hình Client – Server trong kiến trúc <strong>REST API (Representational State Transfer)</strong>. 
+            Trong mô hình này, Server đóng vai trò lưu trữ và xử lý dữ liệu, đồng thời cung cấp các API cho phép các <strong>Client</strong> (như máy tính, laptop, điện thoại hoặc trình duyệt web) truy cập và thao tác với dữ liệu thông qua giao thức HTTP. 
+            Các <strong>Client</strong> sẽ gửi yêu cầu (request) đến Server để thực hiện các hành động như <strong>GET</strong> (lấy dữ liệu, ví dụ danh sách sản phẩm hoặc bài viết), <strong>POST</strong> (gửi dữ liệu, ví dụ tạo tài khoản hoặc thêm bình luận), <strong>PUT/PATCH</strong> (cập nhật dữ liệu hiện có) và <strong>DELETE</strong> (xóa dữ liệu). Sau khi nhận được yêu cầu, Server sẽ xử lý và trả về phản hồi (response) tương ứng cho <strong>Client</strong>, giúp việc trao đổi thông tin giữa hai bên trở nên hiệu quả, linh hoạt và thống nhất.
+          </p>
+
+          <blockquote>
+            <p>"API là cầu nối giúp JavaScript trò chuyện với thế giới — từ thời tiết, tin tức đến mạng xã hội."</p>
+          </blockquote>
+
+          <h3 id="fetch-api">Làm quen với Fetch API</h3>
+          <p>
+            <strong>Fetch API</strong> là công cụ tích hợp sẵn trong trình duyệt giúp bạn gửi yêu cầu HTTP và nhận phản hồi một cách đơn giản.
+            Nó trả về <code>Promise</code>, nên rất tiện khi kết hợp với <code>async / await</code>.
+          </p>
+
+          <div class="code-block">
+            <code>
+              // Ví dụ đơn giản sử dụng Fetch API<br>
+              fetch('https://api.example.com/users')<br>
+              .then(response => response.json())<br>
+              .then(data => console.log(data))<br>
+              .catch(error => console.error('Lỗi:', error));
+            </code>
+          </div>
+
+          <p>
+            Đoạn code trên gửi yêu cầu GET đến API, sau đó chuyển phản hồi thành JSON và in kết quả ra console.  
+            Nếu có lỗi (mất mạng, sai URL, lỗi server) thì khối <code>catch</code> sẽ xử lý.
+          </p>
+
+          <h3 id="json">Xử lý JSON trong JavaScript</h3>
+          <p>
+            Dữ liệu API thường ở định dạng <strong>JSON (JavaScript Object Notation)</strong> – dễ đọc và dễ thao tác.  
+            Bạn có thể chuyển đổi qua lại giữa JSON và Object bằng:
+          </p>
+
+          <div class="code-block">
+            <code>
+              // Object → JSON<br>
+              const user = { name: 'Alex', age: 22 };<br>
+              const jsonString = JSON.stringify(user);<br><br>
+              // JSON → Object<br>
+              const parsed = JSON.parse(jsonString);<br>
+              console.log(parsed.name); // 'Alex'
+            </code>
+          </div>
+
+          <p>
+            👉 Khi làm việc với API, hãy nhớ: <code>response.json()</code> cũng là một Promise — bạn cần <code>await</code> hoặc <code>then()</code> để lấy dữ liệu.
+          </p>
+
+          <h3 id="async">Async / Await – Code gọn gàng hơn</h3>
+          <p>
+            Sử dụng <code>async / await</code> giúp bạn viết code xử lý API dễ đọc hơn nhiều so với callback lồng nhau.
+          </p>
+
+          <div class="code-block">
+            <code>
+              async function loadUsers() {<br>
+              &nbsp;&nbsp;try {<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;const res = await fetch('https://jsonplaceholder.typicode.com/users');<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;const data = await res.json();<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;console.log('Danh sách người dùng:', data);<br>
+              &nbsp;&nbsp;} catch (error) {<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;console.error('Lỗi khi tải dữ liệu:', error);<br>
+              &nbsp;&nbsp;}<br>
+              }<br><br>
+              loadUsers();
+            </code>
+          </div>
+
+          <p>
+            👉 Đây là phong cách hiện đại trong hầu hết framework (React, Vue, Node.js) vì dễ debug và dễ mở rộng.
+          </p>
+
+          <h3 id="post">Gửi dữ liệu (POST Request)</h3>
+          <p>
+            Ngoài việc đọc dữ liệu, bạn còn có thể gửi thông tin đến server — ví dụ, thêm người dùng mới:
+          </p>
+
+          <div class="code-block">
+            <code>
+              async function createUser() {<br>
+              &nbsp;&nbsp;const newUser = { name: 'Alex', email: 'alex@mail.com' };<br><br>
+              &nbsp;&nbsp;try {<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;const res = await fetch('https://jsonplaceholder.typicode.com/users', {<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;method: 'POST',<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;headers: {<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'Content-Type': 'application/json'<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;body: JSON.stringify(newUser)<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;});<br><br>
+              &nbsp;&nbsp;&nbsp;&nbsp;const data = await res.json();<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;console.log('Người dùng mới:', data);<br>
+              &nbsp;&nbsp;} catch (err) {<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;console.error('Lỗi khi gửi dữ liệu:', err);<br>
+              &nbsp;&nbsp;}<br>
+              }<br><br>
+              createUser();
+            </code>
+          </div>
+
+          <p>
+            👉 Luôn nhớ thiết lập header <code>Content-Type: application/json</code> khi gửi dữ liệu dạng JSON.
+          </p>
+
+          <h3 id="error">Xử lý lỗi và Loading UI</h3>
+          <p>
+            API có thể phản hồi chậm hoặc lỗi, vì vậy bạn nên thêm trạng thái loading và kiểm tra mã phản hồi HTTP:
+          </p>
+
+          <div class="code-block">
+            <code>
+              async function getPosts() {<br>
+              &nbsp;&nbsp;const loading = document.querySelector('#loading');<br>
+              &nbsp;&nbsp;loading.textContent = 'Đang tải...';<br><br>
+              &nbsp;&nbsp;try {<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;const res = await fetch('https://jsonplaceholder.typicode.com/posts');<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;if (!res.ok) throw new Error('Không thể tải dữ liệu!');<br><br>
+              &nbsp;&nbsp;&nbsp;&nbsp;const posts = await res.json();<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;console.log(posts);<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;loading.textContent = 'Hoàn tất!';<br>
+              &nbsp;&nbsp;} catch (err) {<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;loading.textContent = 'Lỗi xảy ra!';<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;console.error(err);<br>
+              &nbsp;&nbsp;}<br>
+              }<br><br>
+              getPosts();
+            </code>
+          </div>
+
+          <blockquote>
+            <p>"Trải nghiệm người dùng tốt bắt đầu từ việc xử lý lỗi và trạng thái tải thông minh."</p>
+          </blockquote>
+
+          <h3 id="ui">Kết hợp API với giao diện</h3>
+          <p>
+            Dữ liệu JSON có thể dễ dàng hiển thị lên HTML bằng cách thao tác DOM.  
+            Ví dụ: hiển thị danh sách bài viết lấy từ API:
+          </p>
+
+          <div class="code-block">
+            <code>
+              async function renderPosts() {<br>
+              &nbsp;&nbsp;const container = document.querySelector('#postList');<br>
+              &nbsp;&nbsp;const res = await fetch('https://jsonplaceholder.typicode.com/posts');<br>
+              &nbsp;&nbsp;const posts = await res.json();<br><br>
+              &nbsp;&nbsp;container.innerHTML = posts<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;.slice(0, 5)<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;.map(p => `&lt;li&gt;&lt;strong&gt;${p.title}&lt;/strong&gt;&lt;br&gt;${p.body}&lt;/li&gt;`)<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;.join('');<br>
+              }<br><br>
+              renderPosts();
+            </code>
+          </div>
+
+          <div class="diagram-container">
+            <h4>Fetch API Workflow</h4>
+            <div class="diagram">
+              <svg width="100%" height="400" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                <!-- Steps -->
+                <rect x="50" y="50" width="700" height="60" fill="#4fc3f7" stroke="#0277bd" stroke-width="2"/>
+                <text x="400" y="85" text-anchor="middle" fill="#000" font-weight="bold">1. fetch(url, options)</text>
+                
+                <rect x="50" y="130" width="700" height="60" fill="#4fc3f7" stroke="#0277bd" stroke-width="2"/>
+                <text x="400" y="165" text-anchor="middle" fill="#000" font-weight="bold">2. .then(response => response.json())</text>
+                
+                <rect x="50" y="210" width="700" height="60" fill="#4fc3f7" stroke="#0277bd" stroke-width="2"/>
+                <text x="400" y="245" text-anchor="middle" fill="#000" font-weight="bold">3. .then(data => processData(data))</text>
+                
+                <rect x="50" y="290" width="700" height="60" fill="#ffcdd2" stroke="#c62828" stroke-width="2"/>
+                <text x="400" y="325" text-anchor="middle" fill="#000" font-weight="bold">4. .catch(error => handleError(error))</text>
+                
+                <!-- Arrows -->
+                <path d="M400 110 L400 130" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+                <path d="M400 190 L400 210" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+                <path d="M400 270 L400 290" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+                
+                <defs>
+                  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                    <polygon points="0 0, 10 3.5, 0 7" fill="#333"/>
+                  </marker>
+                </defs>
+              </svg>
+            </div>
+            <p class="caption">Luồng xử lý của Fetch API trong JavaScript</p>
+          </div>
+
+          <p>
+            Hình trên minh họa cách sử dụng <code>Fetch API</code> trong JavaScript để lấy dữ liệu từ một API và xử lý kết quả trả về. Lệnh <code>fetch(url, options)</code> được dùng để gửi yêu cầu đến máy chủ. Khi phản hồi được trả về, <code>.then(response => {...})</code> kiểm tra xem phản hồi có thành công không <code>(response.ok)</code>, nếu không thì báo lỗi. 
+            Nếu thành công, dữ liệu sẽ được chuyển đổi sang định dạng JSON bằng <code>response.json()</code> để dễ dàng xử lý. Ở phần <code>.then(data => {...})</code>, dữ liệu JSON nhận được sẽ được truy cập và có thể hiển thị lên giao diện web thông qua thao tác DOM, ví dụ như hiển thị danh sách bài viết. 
+            Cuối cùng, <code>.catch(error => {...})</code> được dùng để bắt và xử lý các lỗi xảy ra trong quá trình gửi yêu cầu hoặc nhận phản hồi.
+          </p>
+
+          <h3 id="conclusion">Tổng kết</h3>
+          <p>
+            <strong>Tích hợp API</strong> là kỹ năng cốt lõi của lập trình web hiện đại.  
+            Khi bạn hiểu rõ cách dùng <code>fetch</code>, xử lý JSON, và kết hợp async/await,  
+            bạn có thể kết nối ứng dụng với hầu hết mọi dịch vụ trực tuyến — từ OpenWeather, GitHub, đến ChatGPT API.  
+            <br><br>
+            👉 Hãy thực hành bằng cách gọi thử các API công khai (như JSONPlaceholder hoặc OpenWeatherMap)  
+            và hiển thị dữ liệu ngay trên giao diện của bạn.
+          </p>
+
+          <div class="concept-box">
+            <h4>📌 Các API miễn phí để thực hành</h4>
+            <ul>
+              <li><strong>JSONPlaceholder</strong> - API giả lập cho testing</li>
+              <li><strong>OpenWeatherMap</strong> - API thời tiết</li>
+              <li><strong>GitHub API</strong> - Thông tin repositories và users</li>
+              <li><strong>REST Countries</strong> - Thông tin quốc gia</li>
+              <li><strong>Dog CEO</strong> - API hình ảnh chó ngẫu nhiên</li>
+            </ul>
+          </div>
+
+          <blockquote>
+            <p>"API không chỉ là dữ liệu — nó là cánh cửa để JavaScript của bạn kết nối với cả thế giới."</p>
+          </blockquote>
+
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="footer">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-lg-6 mx-auto">
+        <div class="sociale-icon">
+          <ul>
+            <li>
+              <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook"></i></a>
+            </li>
+            <li>
+              <a href="https://www.coursera.org/" target="_blank"><i class="fas fa-graduation-cap"></i></a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/" target="_blank"><i class="fab fa-linkedin"></i></a>
+            </li>
+            <li>
+              <a href="https://www.youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a>
+            </li>            
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="copy-right">
+          <p>© Copyright <span id="copyrightYear">2025</span> - All Rights Reserved by Thanh Hieu</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Toggle navbar on mobile
+  document.getElementById('navbarToggle').addEventListener('click', function() {
+    document.getElementById('navList').classList.toggle('active');
+    this.classList.toggle('active');
+  });
+
+  // Set current year in copyright
+  document.getElementById('copyrightYear').textContent = new Date().getFullYear();
+
+  // Scroll progress bar
+  window.addEventListener('scroll', function() {
+    const winHeight = window.innerHeight;
+    const docHeight = document.documentElement.scrollHeight;
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const scrollPercent = (scrollTop / (docHeight - winHeight)) * 100;
+    document.getElementById('progressBar').style.width = scrollPercent + '%';
+  });
+
+  // Back to top button
+  const backToTopButton = document.getElementById('backToTop');
+  
+  window.addEventListener('scroll', function() {
+    if (window.pageYOffset > 300) {
+      backToTopButton.classList.add('show');
+    } else {
+      backToTopButton.classList.remove('show');
+    }
+  });
+
+  backToTopButton.addEventListener('click', function() {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+
+  // Navbar scroll effect
+  const navbar = document.getElementById('mainNav');
+  
+  window.addEventListener('scroll', function() {
+    if (window.pageYOffset > 50) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // Smooth scrolling for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      
+      const targetId = this.getAttribute('href');
+      if (targetId === '#') return;
+      
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        window.scrollTo({
+          top: targetElement.offsetTop - 80,
+          behavior: 'smooth'
+        });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

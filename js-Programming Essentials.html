@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <title>JavaScript Essentials | Tech Blog</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --dark: #1f2937;
+      --light: #f8fafc;
+      --text: #374151;
+      --text-light: #6b7280;
+      --border: #e5e7eb;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+      --radius: 8px;
+      --transition: all 0.2s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: #ffffff;
+      font-weight: 400;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navigation */
+    .main-nav {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1rem 0;
+    }
+
+    .nav-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .navbar-brand {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-link {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+    }
+
+    .navbar-toggler {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 5px;
+    }
+
+    .icon-bar {
+      width: 20px;
+      height: 2px;
+      background: var(--text);
+      margin: 4px 0;
+      transition: var(--transition);
+    }
+
+    /* Blog Content */
+    .blog-single {
+      padding: 160px 0 50px;
+    }
+
+    .single-blog {
+      background: white;
+    }
+
+    .title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .meta {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    .meta a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .featured-image {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      margin: 2rem 0;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin: 3rem 0 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    h3 {
+      font-size: 1.375rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin: 2.5rem 0 1rem;
+    }
+
+    h4 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin: 2rem 0 1rem;
+    }
+
+    p {
+      margin-bottom: 1.5rem;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    ul,
+    ol {
+      margin: 1.5rem 0;
+      padding-left: 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+      line-height: 1.6;
+    }
+
+    /* Code Blocks */
+    pre {
+      background: #1f2937;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      overflow-x: auto;
+      border-left: 4px solid var(--accent);
+    }
+
+    code {
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    p code {
+      background: #f3f4f6;
+      color: var(--primary-dark);
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+
+    /* Cards */
+    .feature-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .feature-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .feature-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .feature-card h4 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    /* Blockquote */
+    blockquote {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 1.5rem;
+      margin: 2rem 0;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+
+    blockquote p {
+      font-style: italic;
+      color: var(--text);
+      margin: 0;
+    }
+
+    /* Demo Section */
+    .demo-section {
+      background: #f8fafc;
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin: 3rem 0;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .demo-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      margin: 1rem 0;
+    }
+
+    .demo-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .demo-output {
+      font-weight: 500;
+      color: var(--primary);
+      margin-top: 1rem;
+      min-height: 1.5rem;
+    }
+
+    /* Table */
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2rem 0;
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .comparison-table th {
+      background: var(--primary);
+      color: white;
+      font-weight: 600;
+    }
+
+    .comparison-table tr:hover {
+      background: #f8fafc;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--dark);
+      color: white;
+      padding: 3rem 0 2rem;
+      margin-top: 4rem;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      color: white;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      background: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .copyright {
+      text-align: center;
+      color: #9ca3af;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .navbar-toggler {
+        display: block;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        padding: 1rem;
+        box-shadow: var(--shadow-lg);
+        display: none;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .title {
+        font-size: 2rem;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+      }
+
+      h3 {
+        font-size: 1.25rem;
+      }
+
+      .feature-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .meta {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .comparison-table {
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 15px;
+      }
+
+      .title {
+        font-size: 1.75rem;
+      }
+
+      .blog-single {
+        padding: 80px 0 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="main-nav">
+    <div class="container">
+      <div class="nav-content">
+        <a class="navbar-brand" href="index.html">Portfolio</a>
+
+        <button class="navbar-toggler" id="navbarToggle">
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a class="nav-link" href="index.html">Trang chủ</a></li>
+          <li><a class="nav-link" href="about.html">Giới thiệu</a></li>
+          <li><a class="nav-link" href="articles.html">Bài viết</a></li>
+          <li><a class="nav-link" href="contact.html">Liên hệ</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Blog Content -->
+  <section class="blog-single">
+    <div class="container">
+      <article class="single-blog">
+        <h1 class="title">JavaScript Programming Essentials</h1>
+
+        <div class="meta">
+          <span>By <a href="#">Thanh Hiếu</a></span>
+          <span>October 19, 2024</span>
+          <span>Thời gian đọc: 15 phút</span>
+        </div>
+
+        <img src="https://tse3.mm.bing.net/th/id/OIP.fI_t-dlSLEpH5wq71pdj3gHaD3?pid=Api&P=0&h=220"
+          alt="JavaScript Programming" class="featured-image">
+
+        <h2>Vì sao nên học JavaScript?</h2>
+        <p>
+          JavaScript là "ngôn ngữ của web" – thứ khiến các trang web trở nên sống động,
+          biến những đoạn HTML tĩnh và CSS đơn giản thành những trải nghiệm tương tác.
+        </p>
+
+        <p>
+          Với JavaScript, bạn có thể làm được cả <strong>front-end</strong> (giao diện người dùng)
+          lẫn <strong>back-end</strong> (máy chủ qua Node.js), tạo nên những ứng dụng thực sự hoàn chỉnh.
+        </p>
+
+        <div class="feature-cards">
+          <div class="feature-card">
+            <h4>Front-End</h4>
+            <p>Tạo giao diện người dùng tương tác</p>
+          </div>
+          <div class="feature-card">
+            <h4>Back-End</h4>
+            <p>Xây dựng server với Node.js</p>
+          </div>
+          <div class="feature-card">
+            <h4>Mobile Apps</h4>
+            <p>React Native, Ionic</p>
+          </div>
+          <div class="feature-card">
+            <h4>Desktop Apps</h4>
+            <p>Electron, NW.js</p>
+          </div>
+        </div>
+
+        <h2>Các khái niệm cốt lõi</h2>
+
+        <h3>Biến (Variables)</h3>
+        <p>Biến là "hộp chứa giá trị". JavaScript cung cấp ba cách khai báo:</p>
+
+        <pre><code>const PI = 3.14159;  // Không thể thay đổi
+let count = 0;       // Có thể thay đổi
+var oldWay = "Avoid"; // Cách cũ</code></pre>
+
+        <h4>So sánh var, let, const</h4>
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Keyword</th>
+              <th>Scope</th>
+              <th>Hoisting</th>
+              <th>Reassignable</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>var</code></td>
+              <td>Function scope</td>
+              <td>Yes (undefined)</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <td><code>let</code></td>
+              <td>Block scope</td>
+              <td>Yes (TDZ)</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <td><code>const</code></td>
+              <td>Block scope</td>
+              <td>Yes (TDZ)</td>
+              <td>No</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Kiểu dữ liệu</h3>
+        <p>JavaScript có hai nhóm kiểu dữ liệu chính:</p>
+
+        <pre><code>// Primitive types
+const age = 25;           // Number
+const name = "John";      // String
+const isStudent = true;   // Boolean
+const nothing = null;     // Null
+let undefinedVar;         // Undefined
+const unique = Symbol();  // Symbol
+
+// Reference types
+const person = {          // Object
+  name: "John",
+  age: 25
+};
+const colors = ["red", "green", "blue"];  // Array
+const greet = function() {                // Function
+  console.log("Hello!");
+};</code></pre>
+
+        <h4>Type Coercion</h4>
+        <p>JavaScript tự động chuyển đổi kiểu dữ liệu trong các phép toán:</p>
+        <pre><code>console.log("5" + 3);      // "53" (string concatenation)
+console.log("5" - 3);      // 2 (numeric subtraction)
+console.log(true + 1);     // 2 (true becomes 1)
+console.log(null == undefined); // true</code></pre>
+
+        <blockquote>
+          <p>JS là ngôn ngữ "dynamically typed" — một biến có thể thay đổi kiểu giá trị trong lúc chạy.</p>
+        </blockquote>
+
+        <h2>Hàm (Functions)</h2>
+        <p>Hàm giúp gom nhóm các đoạn mã có cùng mục đích:</p>
+
+        <h4>1. Function Declaration</h4>
+        <pre><code>function calculateArea(width, height) {
+  return width * height;
+}</code></pre>
+
+        <h4>2. Function Expression</h4>
+        <pre><code>const calculateArea = function(width, height) {
+  return width * height;
+};</code></pre>
+
+        <h4>3. Arrow Function</h4>
+        <pre><code>const calculateArea = (width, height) => {
+  return width * height;
+};
+
+// Ngắn gọn hơn với một biểu thức
+const calculateArea = (width, height) => width * height;</code></pre>
+
+        <h4>4. Higher-Order Functions</h4>
+        <p>Hàm có thể nhận hàm khác làm tham số hoặc trả về hàm:</p>
+        <pre><code>// Hàm nhận hàm khác làm tham số
+function operate(a, b, operation) {
+  return operation(a, b);
+}
+
+const result = operate(5, 3, (x, y) => x * y);
+console.log(result); // 15</code></pre>
+
+        <h2>Vòng lặp và điều kiện</h2>
+
+        <h4>If-Else</h4>
+        <pre><code>const age = 18;
+
+if (age >= 18) {
+  console.log("Đã đủ tuổi");
+} else if (age >= 16) {
+  console.log("Gần đủ tuổi");
+} else {
+  console.log("Chưa đủ tuổi");
+}</code></pre>
+
+        <h4>Switch-Case</h4>
+        <pre><code>const day = "Monday";
+
+switch (day) {
+  case "Monday":
+    console.log("Start of week");
+    break;
+  case "Friday":
+    console.log("Weekend is coming");
+    break;
+  default:
+    console.log("Regular day");
+}</code></pre>
+
+        <h4>Vòng lặp</h4>
+        <pre><code>// For loop
+for (let i = 0; i < 5; i++) {
+  console.log(i);
+}
+
+// While loop
+let count = 0;
+while (count < 5) {
+  console.log(count);
+  count++;
+}
+
+// For...of (cho arrays)
+const fruits = ["apple", "banana", "orange"];
+for (const fruit of fruits) {
+  console.log(fruit);
+}</code></pre>
+
+        <h2>DOM & Sự kiện</h2>
+        <p>DOM giúp JavaScript tương tác với trang web:</p>
+
+        <h4>Truy xuất phần tử</h4>
+        <pre><code>// Theo ID
+const header = document.getElementById('header');
+
+// Theo class (phần tử đầu tiên)
+const btn = document.querySelector('.btn-primary');
+
+// Theo class (tất cả phần tử)
+const buttons = document.querySelectorAll('.btn');
+
+// Theo tag name
+const paragraphs = document.getElementsByTagName('p');</code></pre>
+
+        <h4>Thao tác với DOM</h4>
+        <pre><code>// Thay đổi nội dung
+element.textContent = "New text";
+element.innerHTML = "<strong>Bold text</strong>";
+
+// Thay đổi style
+element.style.color = "red";
+element.style.fontSize = "20px";
+
+// Thêm/xóa class
+element.classList.add('active');
+element.classList.remove('inactive');
+element.classList.toggle('hidden');
+
+// Tạo phần tử mới
+const newDiv = document.createElement('div');
+newDiv.textContent = "I'm new!";
+parentElement.appendChild(newDiv);</code></pre>
+
+        <h4>Sự kiện (Events)</h4>
+        <pre><code>const btn = document.querySelector('#myBtn');
+
+// Thêm event listener
+btn.addEventListener('click', function(event) {
+  console.log('Button clicked!');
+  console.log('Event type:', event.type);
+});
+
+// Các sự kiện phổ biến
+element.addEventListener('click', handleClick);
+element.addEventListener('mouseover', handleHover);
+element.addEventListener('keydown', handleKeyPress);
+element.addEventListener('submit', handleFormSubmit);</code></pre>
+
+        <h2>ES6+ Features</h2>
+        <p>ES6 mang lại nhiều cải tiến quan trọng:</p>
+
+        <h4>Template Literals</h4>
+        <pre><code>const name = 'Hiếu';
+const age = 25;
+
+// Thay vì: "Xin chào " + name + ", bạn " + age + " tuổi"
+console.log(`Xin chào ${name}, bạn ${age} tuổi`);
+
+// Multi-line strings
+const message = `
+  Đây là
+  nhiều dòng
+  văn bản
+`;</code></pre>
+
+        <h4>Destructuring</h4>
+        <pre><code>// Array destructuring
+const numbers = [1, 2, 3];
+const [first, second] = numbers;
+
+// Object destructuring
+const user = { name: 'Linh', age: 23, email: 'linh@example.com' };
+const { name, age } = user;
+
+// Destructuring với alias
+const { name: userName, age: userAge } = user;</code></pre>
+
+        <h4>Spread và Rest Operators</h4>
+        <pre><code>// Spread operator
+const arr1 = [1, 2, 3];
+const arr2 = [...arr1, 4, 5]; // [1, 2, 3, 4, 5]
+
+const obj1 = { a: 1, b: 2 };
+const obj2 = { ...obj1, c: 3 }; // { a: 1, b: 2, c: 3 }
+
+// Rest parameter
+function sum(...numbers) {
+  return numbers.reduce((total, num) => total + num, 0);
+}
+console.log(sum(1, 2, 3, 4)); // 10</code></pre>
+
+        <h4>Modules</h4>
+        <pre><code>// math.js
+export const PI = 3.14159;
+export function circleArea(radius) {
+  return PI * radius * radius;
+}
+
+// main.js
+import { PI, circleArea } from './math.js';
+console.log(circleArea(5));</code></pre>
+
+        <h4>Async/Await</h4>
+        <pre><code>async function fetchUserData(userId) {
+  try {
+    const response = await fetch(`/api/users/${userId}`);
+    if (!response.ok) {
+      throw new Error('Network response was not ok');
+    }
+    const userData = await response.json();
+    return userData;
+  } catch (error) {
+    console.error('Error fetching user data:', error);
+    throw error;
+  }
+}
+
+// Sử dụng
+fetchUserData(123)
+  .then(user => console.log(user))
+  .catch(error => console.error(error));</code></pre>
+
+        <h2>Xử lý lỗi (Error Handling)</h2>
+        <pre><code>try {
+  // Code có thể gây lỗi
+  const data = JSON.parse(invalidJson);
+} catch (error) {
+  console.error('Lỗi xảy ra:', error.message);
+} finally {
+  console.log('Luôn được thực thi');
+}
+
+// Custom errors
+class ValidationError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'ValidationError';
+  }
+}
+
+function validateEmail(email) {
+  if (!email.includes('@')) {
+    throw new ValidationError('Email không hợp lệ');
+  }
+}</code></pre>
+
+        <!-- Demo Section -->
+        <div class="demo-section">
+          <h3>Demo tương tác</h3>
+          <p>Thử JavaScript ngay tại đây!</p>
+          <button class="demo-btn" id="demoBtn">Nhấn vào tôi!</button>
+          <p class="demo-output" id="demoOutput"></p>
+        </div>
+
+        <h2>Lộ trình học tập</h2>
+        <h4>Giai đoạn 1: Cơ bản (2-3 tuần)</h4>
+        <ul>
+          <li>Biến và kiểu dữ liệu</li>
+          <li>Toán tử và biểu thức</li>
+          <li>Hàm và scope</li>
+          <li>Mảng và Object</li>
+          <li>Vòng lặp và điều kiện</li>
+        </ul>
+
+        <h4>Giai đoạn 2: DOM & Events (1-2 tuần)</h4>
+        <ul>
+          <li>Truy xuất và thao tác DOM</li>
+          <li>Xử lý sự kiện</li>
+          <li>Form validation</li>
+          <li>Local Storage</li>
+        </ul>
+
+        <h4>Giai đoạn 3: ES6+ (2 tuần)</h4>
+        <ul>
+          <li>Arrow functions, Template literals</li>
+          <li>Destructuring, Spread/Rest</li>
+          <li>Modules</li>
+          <li>Promises, Async/Await</li>
+        </ul>
+
+        <h4>Giai đoạn 4: Nâng cao (2 tuần)</h4>
+        <ul>
+          <li>Fetch API, AJAX</li>
+          <li>Error handling</li>
+          <li>Regular Expressions</li>
+          <li>Performance optimization</li>
+        </ul>
+
+        <h2>Dự án thực hành đề xuất</h2>
+        <ol>
+          <li><strong>To-Do List:</strong> CRUD cơ bản với Local Storage</li>
+          <li><strong>Weather App:</strong> Fetch API từ weather service</li>
+          <li><strong>Quiz App:</strong> Xử lý form và tính điểm</li>
+          <li><strong>Memory Game:</strong> Logic game và timer</li>
+          <li><strong>Expense Tracker:</strong> Quản lý state phức tạp</li>
+        </ol>
+
+        <p>
+          Hãy luyện tập qua các mini project như: to-do list, quiz app, đồng hồ kỹ thuật số.
+          Càng làm nhiều, bạn càng "ngấm" JavaScript tự nhiên hơn.
+        </p>
+
+        <blockquote>
+          <p>"The only way to learn a new programming language is by writing programs in it." - Dennis Ritchie</p>
+        </blockquote>
+      </article>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+      <div class="copyright">
+        <p>© Copyright <span id="copyrightYear"></span> - All Rights Reserved by Thanh Hiếu</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    document.getElementById('navbarToggle').addEventListener('click', function () {
+      document.getElementById('navLinks').classList.toggle('active');
+    });
+
+    // Demo functionality
+    document.getElementById('demoBtn').addEventListener('click', function () {
+      const name = prompt('Nhập tên của bạn:') || 'bạn';
+      document.getElementById('demoOutput').textContent =
+        `Xin chào, ${name}! Chúc bạn học JavaScript vui vẻ 🎉`;
+    });
+
+    // Set copyright year
+    document.getElementById('copyrightYear').textContent = new Date().getFullYear();
+
+    // Close mobile menu when clicking on links
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('active');
+      });
+    });
+
+    // Smooth scrolling for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

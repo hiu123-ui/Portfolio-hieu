@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <title>JavaScript ES6+ Features | Dev Blog</title>
+
+  <!-- Meta For No Index -->
+  <meta name="robots" content="noindex, Nofollow, Noimageindex">
+
+  <!-- Mobile responsive meta -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon" />
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap&subset=vietnamese"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-color: #0b3d91;
+      --secondary-color: #0077b5;
+      --accent-color: #005b8c;
+      --light-bg: #f8f9fa;
+      --dark-text: #222;
+      --light-text: #666;
+      --border-radius: 12px;
+      --box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      --gradient-primary: linear-gradient(135deg, #0b3d91 0%, #0077b5 100%);
+      --gradient-secondary: linear-gradient(135deg, #0077b5 0%, #005b8c 100%);
+    }
+
+    /* Font mặc định cho toàn bộ trang */
+    body,
+    p,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    a,
+    li,
+    span {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      line-height: 1.8;
+      letter-spacing: 0.25px;
+      color: var(--dark-text);
+      font-weight: 400;
+    }
+
+    /* Tiêu đề chính & phụ */
+    h1,
+    h2,
+    h3 {
+      font-weight: 700;
+      color: var(--primary-color);
+      letter-spacing: 0.5px;
+    }
+
+    /* Progress Bar */
+    .progress-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: transparent;
+      z-index: 1001;
+    }
+
+    .progress-bar {
+      height: 4px;
+      background: var(--gradient-primary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 50px;
+      height: 50px;
+      background: var(--gradient-primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .featured-image img {
+      width: 100%;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      margin: 30px 0;
+      transition: transform 0.3s ease;
+    }
+
+    .featured-image img:hover {
+      transform: translateY(-5px);
+    }
+
+    /* Đoạn văn in đậm */
+    strong,
+    b {
+      font-weight: 600;
+      color: #111;
+    }
+
+    /* Trích dẫn */
+    blockquote {
+      position: relative;
+      margin: 2rem 0;
+      padding: 2rem 2rem 2rem 3.5rem;
+      background: linear-gradient(135deg, #f3f6fa 0%, #e8eff8 100%);
+      border-left: 4px solid var(--secondary-color);
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+    }
+
+    blockquote:before {
+      content: "\f10d";
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      position: absolute;
+      left: 1rem;
+      top: 1.5rem;
+      font-size: 1.5rem;
+      color: var(--secondary-color);
+    }
+
+    blockquote p {
+      font-style: italic;
+      color: #333;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    /* Liên kết */
+    a {
+      color: var(--secondary-color);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    a:hover {
+      color: var(--accent-color);
+      text-decoration: underline;
+    }
+
+    /* Custom styles for article readability */
+    .single-blog p,
+    .single-blog li {
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .single-blog pre {
+      background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+      border-radius: var(--border-radius);
+      padding: 1.5rem;
+      overflow-x: auto;
+      margin: 1.5rem 0;
+      box-shadow: var(--box-shadow);
+      border-left: 4px solid var(--secondary-color);
+      position: relative;
+    }
+
+    .single-blog pre:before {
+      content: "JavaScript";
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--secondary-color);
+      color: white;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.8rem;
+      border-bottom-left-radius: var(--border-radius);
+      border-top-right-radius: var(--border-radius);
+    }
+
+    .single-blog pre code {
+      font-size: 16px;
+      font-family: 'Courier New', monospace;
+      color: #e2e8f0;
+    }
+
+    .single-blog img {
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      margin: 2rem 0;
+      transition: transform 0.3s ease;
+    }
+
+    .single-blog img:hover {
+      transform: translateY(-5px);
+    }
+
+    .single-blog .title {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .single-blog .meta {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      color: var(--light-text);
+      flex-wrap: wrap;
+    }
+
+    .single-blog .meta li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--light-bg);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+    }
+
+    .single-blog .meta i {
+      color: var(--secondary-color);
+    }
+
+    /* Navigation styles */
+    .main-nav {
+      background-color: #fff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .main-nav.scrolled {
+      padding: 0.5rem 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .main-nav .logo-text {
+      font-weight: 700;
+      font-size: 1.8rem;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 0;
+    }
+
+    .main-nav .nav-link {
+      color: #333;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .main-nav .nav-link:hover {
+      color: var(--secondary-color);
+      background-color: rgba(0, 119, 181, 0.1);
+      text-decoration: none;
+    }
+
+    .main-nav-social li {
+      display: inline-block;
+      margin-left: 0.5rem;
+    }
+
+    .main-nav-social a {
+      color: #333;
+      font-size: 1.2rem;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+
+    .main-nav-social a:hover {
+      color: white;
+      background: var(--gradient-secondary);
+      text-decoration: none;
+      transform: translateY(-2px);
+    }
+
+    /* Footer styles */
+    .footer {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0b3d91 100%);
+      padding: 3rem 0 1rem;
+      text-align: center;
+      color: white;
+      margin-top: 4rem;
+    }
+
+    .footer-logo {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: white;
+    }
+
+    .footer-nav .navbar-nav {
+      flex-direction: row;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .footer-nav .nav-item {
+      margin: 0 15px;
+    }
+
+    .sociale-icon ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    .sociale-icon li {
+      margin: 0 0.5rem;
+    }
+
+    .sociale-icon a {
+      color: white;
+      font-size: 1.2rem;
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .sociale-icon a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-3px);
+      text-decoration: none;
+    }
+
+    .copy-right {
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 1.5rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Blog section styling */
+    .blog-single {
+      padding: 4rem 0;
+      background-color: #fff;
+    }
+
+    /* Code highlighting */
+    .language-javascript {
+      color: #fbb6ce;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .single-blog .title {
+        font-size: 32px;
+      }
+
+      .single-blog p,
+      .single-blog li {
+        font-size: 16px;
+      }
+
+      .single-blog .meta {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .single-blog .meta li {
+        width: fit-content;
+      }
+
+      .back-to-top {
+        bottom: 1rem;
+        right: 1rem;
+        width: 45px;
+        height: 45px;
+        font-size: 1rem;
+      }
+    }
+
+    /* Table of Contents */
+    .toc {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      border-radius: var(--border-radius);
+      padding: 2rem;
+      margin: 2.5rem 0;
+      box-shadow: var(--box-shadow);
+      border-left: 4px solid var(--primary-color);
+    }
+
+    .toc h4 {
+      margin-top: 0;
+      color: var(--primary-color);
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .toc h4:before {
+      content: "\f0c9";
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+    }
+
+    .toc ul {
+      padding-left: 1.5rem;
+      margin: 0;
+    }
+
+    .toc li {
+      margin-bottom: 0.75rem;
+      position: relative;
+    }
+
+    .toc li:before {
+      content: "";
+      position: absolute;
+      left: -1.2rem;
+      top: 0.8rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--secondary-color);
+    }
+
+    .toc a {
+      color: var(--secondary-color);
+      transition: all 0.3s ease;
+      display: block;
+      padding: 0.25rem 0;
+    }
+
+    .toc a:hover {
+      color: var(--accent-color);
+      padding-left: 0.5rem;
+      text-decoration: none;
+    }
+
+    /* Concept Box */
+    .concept-box {
+      background: linear-gradient(135deg, #f5f7ff 0%, #e1e9ff 100%);
+      border-left: 4px solid var(--primary-color);
+      padding: 2rem;
+      border-radius: var(--border-radius);
+      margin: 2rem 0;
+      box-shadow: var(--box-shadow);
+    }
+
+    .concept-box h4 {
+      margin-top: 0;
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Section Headers with Icons */
+    h3 {
+      position: relative;
+      padding-left: 3rem;
+      margin-top: 3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h3:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.5rem;
+      width: 2.5rem;
+      height: 2.5rem;
+      background: var(--gradient-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    h3#intro:before { content: "\f1c0"; }
+    h3#arrow-functions:before { content: "\f30c"; }
+    h3#destructuring:before { content: "\f0ec"; }
+    h3#template-literals:before { content: "\f031"; }
+    h3#modules:before { content: "\f1c0"; }
+    h3#other-features:before { content: "\f0a1"; }
+    h3#example:before { content: "\f121"; }
+    h3#conclusion:before { content: "\f058"; }
+
+    /* Sub-headers */
+    h4 {
+      color: var(--secondary-color);
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    h4:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.7rem;
+      width: 1.2rem;
+      height: 1.2rem;
+      background: var(--secondary-color);
+      border-radius: 4px;
+    }
+
+    /* List styling */
+    .single-blog ul {
+      padding-left: 1.5rem;
+    }
+
+    .single-blog li {
+      margin-bottom: 0.75rem;
+      position: relative;
+    }
+
+    .single-blog li:before {
+      content: "";
+      position: absolute;
+      left: -1.2rem;
+      top: 0.8rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--secondary-color);
+    }
+
+    /* Animation for page load */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .single-blog > * {
+      animation: fadeInUp 0.5s ease forwards;
+      opacity: 0;
+    }
+
+    .single-blog > *:nth-child(1) { animation-delay: 0.1s; }
+    .single-blog > *:nth-child(2) { animation-delay: 0.2s; }
+    .single-blog > *:nth-child(3) { animation-delay: 0.3s; }
+    .single-blog > *:nth-child(4) { animation-delay: 0.4s; }
+    .single-blog > *:nth-child(5) { animation-delay: 0.5s; }
+    .single-blog > *:nth-child(6) { animation-delay: 0.6s; }
+    .single-blog > *:nth-child(7) { animation-delay: 0.7s; }
+    .single-blog > *:nth-child(8) { animation-delay: 0.8s; }
+    .single-blog > *:nth-child(9) { animation-delay: 0.9s; }
+    .single-blog > *:nth-child(10) { animation-delay: 1.0s; }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      h3 {
+        padding-left: 2.5rem;
+      }
+
+      h3:before {
+        width: 2rem;
+        height: 2rem;
+        font-size: 0.8rem;
+      }
+    }
+
+    /* Badge styling */
+    .badge {
+      margin-right: 0.5rem;
+      margin-bottom: 0.5rem;
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+      border-radius: 50px;
+      font-weight: 500;
+    }
+
+    /* Share buttons */
+    .share-buttons .btn {
+      border-radius: 50px;
+      padding: 0.5rem 1rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .share-buttons .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Feature Comparison Table */
+    .feature-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2rem 0;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--box-shadow);
+    }
+
+    .feature-table th,
+    .feature-table td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid #e9ecef;
+    }
+
+    .feature-table th {
+      background: var(--gradient-primary);
+      color: white;
+      font-weight: 600;
+    }
+
+    .feature-table tr:nth-child(even) {
+      background-color: #f8f9fa;
+    }
+
+    .feature-table tr:hover {
+      background-color: #e9ecef;
+    }
+
+    /* Code Comparison */
+    .code-comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .code-old, .code-new {
+      background: #f8f9fa;
+      border-radius: var(--border-radius);
+      padding: 1.5rem;
+      box-shadow: var(--box-shadow);
+    }
+
+    .code-old h5, .code-new h5 {
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .code-old h5:before {
+      content: "❌";
+    }
+
+    .code-new h5:before {
+      content: "✅";
+    }
+
+    @media (max-width: 768px) {
+      .code-comparison {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Progress Bar -->
+<div class="progress-container">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<!-- Back to Top Button -->
+<div class="back-to-top" id="backToTop">
+  <i class="fas fa-arrow-up"></i>
+</div>
+
+<!-- Navbar Start -->
+<nav class="main-nav navbar navbar-expand-lg" id="mainNav">
+  <div class="container">
+    <!-- Logo -->
+    <a class="navbar-brand" href="index.html">
+      <h2 class="logo-text">Portfolio</h2>
+    </a>
+    <!-- Toogle Button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse nav-list" id="mainNavContent">
+      <!-- Navigation Links -->
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Trang chủ</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">Giới thiệu</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="articles.html">Bài viết</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Liên hệ</a>
+        </li>
+      </ul>
+      <!-- Social Link -->
+      <ul class="main-nav-social list-inline ms-3">
+        <li class="list-inline-item">
+          <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook"></i></a>
+        </li>
+        <li class="list-inline-item">
+          <a href="https://www.coursera.org/" target="_blank"><i class="fas fa-graduation-cap"></i></a>
+        </li>
+        <li class="list-inline-item">
+          <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+        </li>
+        <li class="list-inline-item">
+          <a href="https://www.linkedin.com/" target="_blank"><i class="fab fa-linkedin"></i></a>
+        </li>
+        <li class="list-inline-item">
+          <a href="https://www.youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<!-- Navbar End -->
+
+<section class="blog-single">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-10 mx-auto">
+        <article class="single-blog">
+          <p class="title">JavaScript ES6+ Features - Hướng dẫn toàn diện</p>
+          <ul class="meta">
+            <li><i class="far fa-user"></i> By <a href="about.html">Thanh Hieu</a></li>
+            <li>
+              <i class="far fa-clock"></i>
+              October 19, 2024
+            </li>
+            <li>
+              <i class="far fa-folder"></i>
+              JavaScript, Web Development
+            </li>
+          </ul>
+
+          <div class="featured-image">
+            <img
+              src="https://images.unsplash.com/photo-1627398242454-45a1465c2479?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+              alt="JavaScript ES6+ Features Banner" class="img-fluid">
+          </div>
+
+          <div class="toc">
+            <h4>Nội dung bài viết</h4>
+            <ul>
+              <li><a href="#intro">Giới thiệu ES6+</a></li>
+              <li><a href="#arrow-functions">Arrow Functions</a></li>
+              <li><a href="#destructuring">Destructuring Assignment</a></li>
+              <li><a href="#template-literals">Template Literals</a></li>
+              <li><a href="#modules">Modules</a></li>
+              <li><a href="#other-features">Các tính năng ES6+ khác</a></li>
+              <li><a href="#example">Ví dụ tổng hợp thực tế</a></li>
+              <li><a href="#conclusion">Tổng kết</a></li>
+            </ul>
+          </div>
+
+          <h3 id="intro">Giới thiệu ES6+</h3>
+          <p>
+            JavaScript là ngôn ngữ không ngừng phát triển. Với phiên bản <strong>ES6 (ECMAScript 2015)</strong> và các
+            bản nâng cấp sau đó (ES7, ES8, …), lập trình viên được cung cấp nhiều tính năng mạnh mẽ, giúp viết code
+            <strong>ngắn gọn, dễ đọc và hiệu suất cao hơn</strong>.
+          </p>
+
+          <div class="concept-box">
+            <h4>📌 Tại sao ES6+ quan trọng?</h4>
+            <ul>
+              <li>Code ngắn gọn hơn 30-50% so với ES5</li>
+              <li>Dễ bảo trì và debug hơn</li>
+              <li>Tương thích tốt với các framework hiện đại (React, Vue, Angular)</li>
+              <li>Hỗ trợ lập trình hàm và hướng đối tượng tốt hơn</li>
+            </ul>
+          </div>
+
+          <h3 id="arrow-functions">Arrow Functions</h3>
+          <p>
+            Arrow Function (hàm mũi tên) là một trong những tính năng được yêu thích nhất của ES6. Nó giúp viết hàm ngắn gọn hơn và xử lý ngữ cảnh <code>this</code> thông minh hơn.
+          </p>
+
+          <div class="code-comparison">
+            <div class="code-old">
+              <h5>ES5 - Function thông thường</h5>
+              <pre><code class="language-javascript">// Hàm thường
+function sayHello(name) {
+  return "Hello, " + name;
+}
+
+// Callback với function
+numbers.map(function(num) {
+  return num * 2;
+});
+
+// Vấn đề với this
+var obj = {
+  value: 42,
+  getValue: function() {
+    var self = this;
+    setTimeout(function() {
+      console.log(self.value); // Phải dùng self
+    }, 100);
+  }
+};</code></pre>
+            </div>
+            <div class="code-new">
+              <h5>ES6+ - Arrow Function</h5>
+              <pre><code class="language-javascript">// Arrow function
+const sayHello = (name) => `Hello, ${name}`;
+
+// Callback ngắn gọn
+numbers.map(num => num * 2);
+
+// Không cần bind this
+const obj = {
+  value: 42,
+  getValue: function() {
+    setTimeout(() => {
+      console.log(this.value); // this được giữ nguyên
+    }, 100);
+  }
+};</code></pre>
+            </div>
+          </div>
+
+          <div class="concept-box">
+            <h4>💡 Khi nào nên dùng Arrow Function?</h4>
+            <ul>
+              <li><strong>Nên dùng:</strong> Callback functions, map/filter/reduce, methods không cần this</li>
+              <li><strong>Không nên dùng:</strong> Object methods (cần this), constructor functions, event handlers (cần this)</li>
+            </ul>
+          </div>
+
+          <h3 id="destructuring">Destructuring Assignment</h3>
+          <p>
+            <strong>Destructuring</strong> cho phép bạn trích xuất giá trị từ mảng hoặc đối tượng nhanh chóng và gán vào biến chỉ bằng một dòng.
+          </p>
+
+          <pre><code class="language-javascript">// Destructuring mảng
+const colors = ["red", "green", "blue"];
+const [first, second, third] = colors;
+console.log(first, second); // red green
+
+// Bỏ qua phần tử
+const [primary, , tertiary] = colors;
+console.log(primary, tertiary); // red blue
+
+// Destructuring object
+const user = { 
+  name: "User", 
+  age: 25, 
+  country: "VN",
+  address: {
+    city: "Hanoi",
+    district: "Cau Giay"
+  }
+};
+
+const { name, age, address: { city } } = user;
+console.log(name, age, city); // User 25 Hanoi
+
+// Destructuring với tham số hàm
+function displayUser({ name, age }) {
+  console.log(`${name} is ${age} years old`);
+}
+
+displayUser(user); // User is 25 years old</code></pre>
+
+          <blockquote>
+            <p>"Destructuring giúp code JavaScript trông như ngôn ngữ hiện đại — ngắn gọn và trực quan."</p>
+          </blockquote>
+
+          <h3 id="template-literals">Template Literals</h3>
+          <p>
+            Template Literals (chuỗi mẫu) cho phép bạn nối chuỗi dễ dàng hơn, hỗ trợ biến và xuống dòng trực tiếp trong chuỗi.
+          </p>
+
+          <pre><code class="language-javascript">const name = "User";
+const age = 25;
+const scores = [8, 9, 10];
+
+// Chuỗi đa dòng
+const message = `Xin chào ${name}!
+Bạn ${age} tuổi.
+Điểm số của bạn: ${scores.join(', ')}`;
+
+console.log(message);
+
+// Biểu thức trong template
+const calculation = `Tổng điểm: ${scores.reduce((a, b) => a + b, 0)}`;
+console.log(calculation); // Tổng điểm: 27
+
+// Template tags (nâng cao)
+function highlight(strings, ...values) {
+  return strings.reduce((result, str, i) => 
+    `${result}${str}<mark>${values[i] || ''}</mark>`, '');
+}
+
+const highlighted = highlight`Hello ${name}, you are ${age} years old`;
+console.log(highlighted);</code></pre>
+
+          <h3 id="modules">Modules – Tổ chức mã nguồn chuyên nghiệp</h3>
+          <p>
+            Trước ES6, JavaScript không hỗ trợ import/export chuẩn. Với ES6 Modules, bạn có thể chia code thành nhiều file, tái sử dụng dễ dàng.
+          </p>
+
+          <div class="code-comparison">
+            <div class="code-old">
+              <h5>ES5 - Module Pattern</h5>
+              <pre><code class="language-javascript">// math.js
+var MathUtils = (function() {
+  function add(a, b) { return a + b; }
+  function multiply(a, b) { return a * b; }
+  
+  return {
+    add: add,
+    multiply: multiply
+  };
+})();
+
+// app.js
+console.log(MathUtils.add(2, 3));</code></pre>
+            </div>
+            <div class="code-new">
+              <h5>ES6+ - Modules</h5>
+              <pre><code class="language-javascript">// 📁 math.js
+export const add = (a, b) => a + b;
+export const multiply = (a, b) => a * b;
+export default function calculator() { /* ... */ }
+
+// 📁 app.js
+import { add, multiply } from './math.js';
+import calc from './math.js';
+
+console.log(add(2, 3)); // 5
+console.log(multiply(4, 5)); // 20</code></pre>
+            </div>
+          </div>
+
+          <div class="concept-box">
+            <h4>📦 Các cách export/import</h4>
+            <ul>
+              <li><strong>Named exports:</strong> <code>export const name = value</code></li>
+              <li><strong>Default export:</strong> <code>export default function</code></li>
+              <li><strong>Import all:</strong> <code>import * as Module from './module'</code></li>
+              <li><strong>Dynamic import:</strong> <code>import('./module').then(module => ...)</code></li>
+            </ul>
+          </div>
+
+          <h3 id="other-features">Các tính năng ES6+ khác nên biết</h3>
+
+          <table class="feature-table">
+            <thead>
+              <tr>
+                <th>Tính năng</th>
+                <th>Mô tả</th>
+                <th>Ví dụ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Let & Const</strong></td>
+                <td>Khai báo biến với phạm vi block</td>
+                <td><code>let x = 1; const PI = 3.14;</code></td>
+              </tr>
+              <tr>
+                <td><strong>Spread Operator</strong></td>
+                <td>Mở rộng mảng/object</td>
+                <td><code>const newArr = [...oldArr, newItem]</code></td>
+              </tr>
+              <tr>
+                <td><strong>Rest Parameters</strong></td>
+                <td>Thu thập tham số thành mảng</td>
+                <td><code>function sum(...numbers) { }</code></td>
+              </tr>
+              <tr>
+                <td><strong>Default Parameters</strong></td>
+                <td>Tham số mặc định cho hàm</td>
+                <td><code>function greet(name = 'Guest') { }</code></td>
+              </tr>
+              <tr>
+                <td><strong>Enhanced Object Literals</strong></td>
+                <td>Khai báo object ngắn gọn</td>
+                <td><code>const obj = { x, y, method() { } }</code></td>
+              </tr>
+              <tr>
+                <td><strong>Promises & Async/Await</strong></td>
+                <td>Xử lý bất đồng bộ</td>
+                <td><code>async function fetchData() { }</code></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 id="example">Ví dụ tổng hợp thực tế</h3>
+          <p>Dưới đây là ví dụ thực tế kết hợp nhiều tính năng ES6+ trong một ứng dụng nhỏ:</p>
+
+          <pre><code class="language-javascript">// 📁 utils/helpers.js
+export const formatCurrency = (amount, currency = 'VND') => 
+  `${amount.toLocaleString()} ${currency}`;
+
+export const debounce = (func, delay) => {
+  let timeoutId;
+  return (...args) => {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => func.apply(null, args), delay);
+  };
+};
+
+// 📁 services/api.js
+const API_BASE = 'https://api.example.com';
+
+export const fetchUserData = async (userId) => {
+  try {
+    const response = await fetch(`${API_BASE}/users/${userId}`);
+    const { data: user } = await response.json();
+    return user;
+  } catch (error) {
+    console.error('Fetch failed:', error);
+    throw error;
+  }
+};
+
+// 📁 app.js
+import { formatCurrency, debounce } from './utils/helpers.js';
+import { fetchUserData } from './services/api.js';
+
+// Sử dụng các tính năng ES6+
+class UserProfile {
+  constructor(userId) {
+    this.userId = userId;
+    this.user = null;
+    this.search = debounce(this.handleSearch.bind(this), 300);
+  }
+
+  async loadUser() {
+    try {
+      const user = await fetchUserData(this.userId);
+      const { name, age, balance, preferences: { theme = 'light' } } = user;
+      
+      this.user = { name, age, balance, theme };
+      this.render();
+    } catch (error) {
+      this.showError(error.message);
+    }
+  }
+
+  handleSearch(query) {
+    const results = this.user.friends?.filter(friend => 
+      friend.name.toLowerCase().includes(query.toLowerCase())
+    ) ?? [];
+    this.renderResults(results);
+  }
+
+  render() {
+    const { name, age, balance } = this.user;
+    const profileHTML = `
+      <div class="profile">
+        <h2>${name}</h2>
+        <p>Age: ${age}</p>
+        <p>Balance: ${formatCurrency(balance)}</p>
+      </div>
+    `;
+    document.getElementById('app').innerHTML = profileHTML;
+  }
+}
+
+// Khởi tạo ứng dụng
+const app = new UserProfile(123);
+app.loadUser();</code></pre>
+
+          <div class="concept-box">
+            <h4>🎯 Các tính năng ES6+ được sử dụng</h4>
+            <ul>
+              <li>Arrow Functions</li>
+              <li>Destructuring Assignment</li>
+              <li>Template Literals</li>
+              <li>Modules (import/export)</li>
+              <li>Async/Await</li>
+              <li>Default Parameters</li>
+              <li>Rest/Spread Operators</li>
+              <li>Enhanced Object Literals</li>
+              <li>Optional Chaining (?.)</li>
+              <li>Nullish Coalescing (??)</li>
+            </ul>
+          </div>
+
+          <h3 id="conclusion">Tổng kết</h3>
+          <p>
+            Các tính năng ES6+ đã thay đổi cách chúng ta viết JavaScript — từ những cú pháp nhỏ như <strong>arrow function</strong> đến cấu trúc module hóa hoàn chỉnh.
+          </p>
+
+          <div class="concept-box">
+            <h4>📈 Lợi ích khi sử dụng ES6+</h4>
+            <ul>
+              <li><strong>Code ngắn gọn hơn 30-50%</strong> so với ES5</li>
+              <li><strong>Dễ đọc và bảo trì</strong> hơn nhờ cú pháp rõ ràng</li>
+              <li><strong>Ít lỗi hơn</strong> với let/const và arrow functions</li>
+              <li><strong>Tương thích tốt</strong> với các framework hiện đại</li>
+              <li><strong>Hiệu suất tốt hơn</strong> trong nhiều trường hợp</li>
+            </ul>
+          </div>
+
+          <p>
+            👉 Hãy bắt đầu bằng cách viết lại các đoạn code cũ theo cú pháp ES6, bạn sẽ nhanh chóng cảm nhận được sự khác biệt về độ rõ ràng và hiệu quả!
+          </p>
+
+          <blockquote>
+            <p>"ES6+ không chỉ là bản nâng cấp – nó là nền tảng cho toàn bộ hệ sinh thái JavaScript hiện đại."</p>
+          </blockquote>
+
+          <div class="article-footer mt-5 pt-4 border-top">
+            <div class="row">
+              <div class="col-md-6">
+                <h5>Tags:</h5>
+                <div class="tags">
+                  <span class="badge bg-primary">JavaScript</span>
+                  <span class="badge bg-secondary">ES6</span>
+                  <span class="badge bg-success">Web Development</span>
+                  <span class="badge bg-info">Programming</span>
+                  <span class="badge bg-warning">Modern JS</span>
+                </div>
+              </div>
+              <div class="col-md-6 text-md-end">
+                <h5>Chia sẻ:</h5>
+                <div class="share-buttons">
+                  <a href="#" class="btn btn-outline-primary btn-sm me-2"><i class="fab fa-facebook-f"></i></a>
+                  <a href="#" class="btn btn-outline-info btn-sm me-2"><i class="fab fa-twitter"></i></a>
+                  <a href="#" class="btn btn-outline-danger btn-sm me-2"><i class="fab fa-linkedin-in"></i></a>
+                  <a href="#" class="btn btn-outline-success btn-sm"><i class="fas fa-link"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-6 mx-auto">
+        <div class="sociale-icon">
+          <ul class="list-inline">
+            <li class="list-inline-item">
+              <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook"></i></a>
+            </li>
+            <li class="list-inline-item">
+              <a href="https://www.coursera.org/" target="_blank"><i class="fas fa-graduation-cap"></i></a>
+            </li>
+            <li class="list-inline-item">
+              <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+            </li>
+            <li class="list-inline-item">
+              <a href="https://www.linkedin.com/" target="_blank"><i class="fab fa-linkedin"></i></a>
+            </li>
+            <li class="list-inline-item">
+              <a href="https://www.youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="copy-right">
+          <p>© Copyright <span id="copyrightYear"></span> - All Rights Reserved by Thanh Hieu</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Set current year in copyright
+  document.getElementById('copyrightYear').textContent = new Date().getFullYear();
+
+  // Scroll progress bar
+  window.addEventListener('scroll', function() {
+    const winHeight = window.innerHeight;
+    const docHeight = document.documentElement.scrollHeight;
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const scrollPercent = (scrollTop / (docHeight - winHeight)) * 100;
+    document.getElementById('progressBar').style.width = scrollPercent + '%';
+  });
+
+  // Back to top button
+  const backToTopButton = document.getElementById('backToTop');
+  
+  window.addEventListener('scroll', function() {
+    if (window.pageYOffset > 300) {
+      backToTopButton.classList.add('show');
+    } else {
+      backToTopButton.classList.remove('show');
+    }
+  });
+
+  backToTopButton.addEventListener('click', function() {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+
+  // Navbar scroll effect
+  const navbar = document.getElementById('mainNav');
+  
+  window.addEventListener('scroll', function() {
+    if (window.pageYOffset > 50) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // Smooth scrolling for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      
+      const targetId = this.getAttribute('href');
+      if (targetId === '#') return;
+      
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        window.scrollTo({
+          top: targetElement.offsetTop - 80,
+          behavior: 'smooth'
+        });
+      }
+    });
+  });
+</script>
+</body>
+</html>
